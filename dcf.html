@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DCF-Modell – Felix Scholz</title>
+<script>var t;try{t=localStorage.getItem('t')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
 <style>
-:root{--bg:#f6f3ec;--ink:#1b1a17;--mut:#6d685e;--line:#cfc8ba;--acc:#1f4e8c;--hi:#dde6f2}
-@media(prefers-color-scheme:dark){:root{--bg:#161512;--ink:#ece8df;--mut:#a39d90;--line:#3b3831;--acc:#8fb6ea;--hi:#26344a}}
+:root{--bg:#fafaf7;--ink:#14201b;--mut:#5f6b65;--line:#d5dad4;--acc:#14664a;--hi:#dcebe2;--box:#eef1ec}
+[data-theme=dark]{--bg:#111815;--ink:#e6ebe6;--mut:#98a49e;--line:#2c3a33;--acc:#6fd0a6;--hi:#1f3a2e;--box:#18221d}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 "Helvetica Neue",Inter,Arial,sans-serif}
 .w{max-width:1040px;margin:0 auto;padding:0 28px}
@@ -30,10 +31,26 @@ button{font:inherit;color:var(--mut);background:none;border:0;cursor:pointer;pad
 .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding:36px 0}.k b{display:block;font:400 34px Georgia,serif}
 footer{border-top:1px solid var(--line);padding:24px 0 48px}
 @media(max-width:760px){.p{grid-template-columns:1fr;gap:20px}h1{padding-top:48px}}
+header.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+header.top a{color:var(--ink);text-decoration:none}header.top nav{display:flex;gap:24px;align-items:center;font-size:15px}
+header.top nav a[aria-current]{color:var(--acc)}
+#th{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:13px}
+.no{display:block;color:var(--acc);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.res{background:var(--box);padding:28px}.res b{display:block;font:400 44px/1.2 Georgia,serif}.res div{margin:14px 0}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--acc)}
+.res b,.k b,td:not(:first-child){font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace}.res b,.k b{font-size:32px}
+.bt{display:flex;flex-wrap:wrap;gap:12px;padding-top:28px}.bt .dl{margin:0;font-size:15px}
+.car{background:var(--box);margin-bottom:56px}#tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;padding:40px}.sl p{margin-bottom:12px}.sl .q{font-size:19px}
+.side{border-left:1px solid var(--line);padding-left:32px}.side b{font:400 30px ui-monospace,Consolas,monospace}
+.ctl{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 40px}
+.ctl button{border:1px solid var(--line);color:var(--ink);width:44px;padding:8px 0;margin-left:10px}.ctl button:disabled{opacity:.3}
+@media(max-width:760px){.sl{grid-template-columns:1fr;gap:20px;padding:24px}.side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.ctl{padding:12px 24px}}
 </style>
 </head>
 <body>
 <div class="w">
+<header class="top"><a href="index.html"><strong>Felix Scholz</strong></a><nav><a href="index.html">Projekte</a><a href="ueber.html">Über mich</a><a href="#kontakt">Kontakt</a><button id="th">Hell / Dunkel</button></nav></header>
 <p style="padding-top:28px"><a href="index.html" style="color:var(--ink);text-decoration:none">← Zurück</a></p><h1>DCF-Modell</h1><p class="sub">Eine Vorlage, die ich für beliebige Unternehmen wiederverwenden will.</p>
 <main>
 <div class="tabs" role="tablist"><button role="tab" data-p="v" aria-selected="true">Vorlage</button><button role="tab" data-p="b" aria-selected="false">Beispiel Beiersdorf</button></div>
@@ -42,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px}
 <section class="p"><div><h2>Download</h2></div><div><p>Die leere Vorlage folgt.</p></div></section>
 </div>
 <div id="b" hidden>
-<div class="k"><div><b>92,41 €</b><span class="m">Wert je Aktie, Base Case</span></div><div><b>93,68 €</b><span class="m">Kurs im Modell</span></div><div><b>72 bis 120 €</b><span class="m">Bear bis Bull</span></div><div><b>5,12 %</b><span class="m">WACC bei g = 1,5 %</span></div></div>
+<div class="bt"><a class="dl" href="DCF_Beiersdorf.xlsm" download>Excel-Modell</a><a class="dl" href="Marktdaten.bas" download>VBA-Code</a><a class="dl" href="https://github.com/felix-murat-scholz/felix-murat-scholz.github.io">GitHub</a></div><p style="font:400 26px/1.35 Georgia,serif;padding-top:32px;max-width:640px">Ist Beiersdorf zum Kurs von 93,68 € fair bewertet?</p><div class="k"><div><b>92,41 €</b><span class="m">Wert je Aktie, Base Case</span></div><div><b>93,68 €</b><span class="m">Kurs im Modell</span></div><div><b>72–120 €</b><span class="m">Bear bis Bull</span></div><div><b>5,12 %</b><span class="m">WACC bei g = 1,5 %</span></div></div>
 <section class="p"><div><h2>Cashflows</h2><p>Geplanter Free Cashflow to Firm.</p></div><div><div class="t"><table><tr><th>Mio. EUR</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr><tr><td>Umsatz</td><td>10.049</td><td>10.200</td><td>10.353</td><td>10.456</td><td>10.561</td></tr><tr><td>EBIT</td><td>1.357</td><td>1.326</td><td>1.294</td><td>1.255</td><td>1.162</td></tr><tr><td>NOPAT</td><td>950</td><td>928</td><td>906</td><td>878</td><td>813</td></tr><tr><td>Abschreibungen</td><td>301</td><td>306</td><td>311</td><td>366</td><td>422</td></tr><tr><td>Investitionen</td><td>-582</td><td>-591</td><td>-600</td><td>-606</td><td>-612</td></tr><tr><td>Veränderung Working Capital</td><td>56</td><td>69</td><td>61</td><td>3</td><td>3</td></tr><tr><td>Free Cashflow</td><td>725</td><td>712</td><td>677</td><td>641</td><td>627</td></tr></table></div><p class="m">Planwerte aus eigenen Annahmen.</p></div></section>
 <section class="p"><div><h2>Sensitivität</h2><p>Wert je Aktie bei anderen Kapitalkosten und anderem ewigen Wachstum.</p></div><div><div class="t"><table><tr><th>WACC / g</th><th>0,5 %</th><th>1,0 %</th><th>1,5 %</th><th>2,0 %</th><th>2,5 %</th></tr><tr><td>4,1 %</td><td>96</td><td>106</td><td>120</td><td>141</td><td>174</td></tr><tr><td>4,6 %</td><td>87</td><td>94</td><td>104</td><td>118</td><td>138</td></tr><tr><td>5,1 %</td><td>79</td><td>85</td><td class=x>92</td><td>102</td><td>115</td></tr><tr><td>5,6 %</td><td>74</td><td>78</td><td>84</td><td>91</td><td>100</td></tr><tr><td>6,1 %</td><td>69</td><td>72</td><td>77</td><td>82</td><td>89</td></tr></table></div><p class="m">Beispiel Beiersdorf: Wert je Aktie in EUR, Stichtag 31.12.2025. Vorläufiger Stand, keine Anlageempfehlung.</p></div></section>
 <section class="p"><div><h2>Grenzen</h2></div><div><p>Das Regressions-Beta ist mit 0,32 niedrig und erklärt wenig (R² rund 8 %). Rund 82 % des Unternehmenswerts liegen im Terminal Value. Die Peer-Daten sind noch nicht geprüft.</p></div></section>
@@ -58,7 +75,8 @@ function show(){st.forEach((e,n)=>e.hidden=n!==i);prev.disabled=i===0;next.disab
 prev.onclick=()=>{i--;show()};next.onclick=()=>{i++;show()};show();
 if(location.hash==='#beiersdorf')tabs[1].click();
 </script>
-<footer class="m">© 2026 Felix Scholz</footer>
+<footer class="m" id="kontakt">Kontakt: <a href="https://github.com/felix-murat-scholz">GitHub</a><br>© 2026 Felix Scholz</footer>
 </div>
+<script>document.getElementById('th').onclick=()=>{const d=document.documentElement.dataset,n=d.theme==='dark'?'light':'dark';d.theme=n;try{localStorage.setItem('t',n)}catch(e){}}</script>
 </body>
 </html>
