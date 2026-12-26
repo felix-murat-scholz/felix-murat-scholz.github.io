@@ -2,13 +2,16 @@ Attribute VB_Name = "Marktdaten"
 Option Explicit
 
 Public Sub RiskFreeLaden()
-    Dim ws As Worksheet, d(5) As Object, codes
+    Dim ws As Worksheet, d(5) As Object, codes As Variant
     Dim endD As Date, startW As Date, fromD As Date, m As Date
-    Dim i As Long, n As Long, r As Long, k As Long, geladen As Long, key, out(1 To 400, 1 To 7)
+    Dim i As Long, n As Long, r As Long, k As Long, geladen As Long
+    Dim key As Variant
+    Dim out(1 To 400, 1 To 7) As Variant
 
     Set ws = ThisWorkbook.Worksheets("Risk-free Rate")
     Application.Calculate
-    endD = ws.Range("C17").Value: startW = ws.Range("C18").Value
+    endD = ws.Range("C17").Value
+    startW = ws.Range("C18").Value
     fromD = startW
     If ws.Range("B75").Value - 31 < fromD Then fromD = ws.Range("B75").Value - 31
 
@@ -21,11 +24,15 @@ Public Sub RiskFreeLaden()
     Next i
 
     For Each key In d(0).Keys
-        If key > CLng(startW) And key <= CLng(endD) And Komplett(d, key) Then
-            n = n + 1
-            If n > 400 Then MsgBox "Mehr als 400 Tage, Fenster verkleinern.": Exit Sub
-            out(n, 1) = CDate(key)
-            For i = 0 To 5: out(n, i + 2) = d(i)(key): Next i
+        If key > CLng(startW) And key <= CLng(endD) Then
+            If Komplett(d, key) Then
+                n = n + 1
+                If n > 400 Then MsgBox "Mehr als 400 Tage, Fenster verkleinern.": Exit Sub
+                out(n, 1) = CDate(key)
+                For i = 0 To 5
+                    out(n, i + 2) = d(i)(key)
+                Next i
+            End If
         End If
     Next key
     If n = 0 Then MsgBox "Keine Daten im Fenster.": Exit Sub
@@ -34,16 +41,18 @@ Public Sub RiskFreeLaden()
     ws.Range("N7:T406").Value = out
     ws.Range("C69").Value = Now
 
-    ' Monatstabelle: letzter Handelstag je Monatsende
-    ws.Range("C75:C146,G75:L146").ClearContents
-    For r = 75 To 146
+    ' Monatstabelle: letzter Handelstag je Monatsende (121 Monate)
+    ws.Range("C75:C195,G75:L195").ClearContents
+    For r = 75 To 195
         m = ws.Cells(r, 2).Value
         If m <= endD Then
             For k = 0 To 10
                 key = CLng(m) - k
                 If Komplett(d, key) Then
                     ws.Cells(r, 3).Value = CDate(key)
-                    For i = 0 To 5: ws.Cells(r, 7 + i).Value = d(i)(key): Next i
+                    For i = 0 To 5
+                        ws.Cells(r, 7 + i).Value = d(i)(key)
+                    Next i
                     geladen = geladen + 1
                     Exit For
                 End If
@@ -56,7 +65,7 @@ Public Sub RiskFreeLaden()
 End Sub
 
 Private Function Lade(url As String) As Object
-    Dim h As Object, dic As Object, z, p, s As String
+    Dim h As Object, dic As Object, z As Variant, p As Variant, s As String
     On Error GoTo Fehler
     Set h = CreateObject("MSXML2.XMLHTTP.6.0")
     h.Open "GET", url, False
@@ -76,7 +85,7 @@ Private Function Lade(url As String) As Object
 Fehler:
 End Function
 
-Private Function Komplett(d() As Object, key) As Boolean
+Private Function Komplett(d() As Object, key As Variant) As Boolean
     Dim i As Long
     For i = 0 To 5
         If Not d(i).Exists(CLng(key)) Then Exit Function
