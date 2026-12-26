@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCF-Modell – Felix Scholz</title>
+<style>
+:root{--bg:#f6f3ec;--ink:#1b1a17;--mut:#6d685e;--line:#cfc8ba;--acc:#1f4e8c;--hi:#dde6f2}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--ink:#ece8df;--mut:#a39d90;--line:#3b3831;--acc:#8fb6ea;--hi:#26344a}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Helvetica Neue",Inter,Arial,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 28px}
+a{color:var(--acc);text-underline-offset:4px}
+h1{font:400 clamp(44px,9vw,88px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;padding:80px 0 20px}
+.sub{font-size:20px;max-width:520px;padding-bottom:56px}
+.p{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;border-top:1px solid var(--ink);padding:36px 0 56px}
+h2{font:400 32px/1.2 Georgia,serif;margin-bottom:12px}
+.m{color:var(--mut);font-size:14px}.p p{margin-bottom:12px}
+.t{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:400;color:var(--mut)}th:first-child,td:first-child{text-align:left}
+td.x{background:var(--hi);font-weight:700}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+button{font:inherit;color:var(--mut);background:none;border:0;cursor:pointer;padding:10px 0}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.nav{display:flex;gap:28px;margin-top:20px}.nav button{color:var(--acc)}.nav button:disabled{opacity:.3;cursor:default}
+.dl{display:inline-block;border:1px solid var(--ink);color:var(--ink);padding:10px 20px;text-decoration:none;margin-bottom:10px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding:36px 0}.k b{display:block;font:400 34px Georgia,serif}
+footer{border-top:1px solid var(--line);padding:24px 0 48px}
+@media(max-width:760px){.p{grid-template-columns:1fr;gap:20px}h1{padding-top:48px}}
+</style>
+</head>
+<body>
+<div class="w">
+<p style="padding-top:28px"><a href="index.html" style="color:var(--ink);text-decoration:none">← Zurück</a></p><h1>DCF-Modell</h1><p class="sub">Eine Vorlage, die ich für beliebige Unternehmen wiederverwenden will.</p>
+<main>
+<div class="tabs" role="tablist"><button role="tab" data-p="v" aria-selected="true">Vorlage</button><button role="tab" data-p="b" aria-selected="false">Beispiel Beiersdorf</button></div>
+<div id="v">
+<section class="p" style="border:0"><div><h2>So funktioniert sie</h2><p>In fünf Schritten von den Abschlüssen zur Bewertung.</p></div><div><div class="step"><p class="m">Schritt 1 von 5</p><h2>Stammdaten</h2><p>Auf dem Blatt „Inputs“: Unternehmen, Ticker, Rechnungslegung (HGB oder IFRS), Aktienzahl.</p></div><div class="step" hidden><p class="m">Schritt 2 von 5</p><h2>Abschlüsse</h2><p>Sechs Jahre Bilanz und GuV in „Source HGB“ oder „Source IFRS“ eintragen.</p></div><div class="step" hidden><p class="m">Schritt 3 von 5</p><h2>Marktdaten</h2><p>Risikofreien Zins laden, Marktrisikoprämie, Credit Spread, Benchmark und Peers festlegen.</p></div><div class="step" hidden><p class="m">Schritt 4 von 5</p><h2>Annahmen</h2><p>Die Treiber der Planung für den Base Case eintragen und das Szenario wählen.</p></div><div class="step" hidden><p class="m">Schritt 5 von 5</p><h2>Prüfen</h2><p>„Valuation Summary“ und Sensitivitäten lesen. Erst „Model Checks“ ansehen, dann den Zahlen trauen.</p></div><div class="nav"><button id="prev">← Zurück</button><button id="next">Weiter →</button></div></div></section>
+<section class="p"><div><h2>Download</h2></div><div><p>Die leere Vorlage folgt.</p></div></section>
+</div>
+<div id="b" hidden>
+<div class="k"><div><b>92,41 €</b><span class="m">Wert je Aktie, Base Case</span></div><div><b>93,68 €</b><span class="m">Kurs im Modell</span></div><div><b>72 bis 120 €</b><span class="m">Bear bis Bull</span></div><div><b>5,12 %</b><span class="m">WACC bei g = 1,5 %</span></div></div>
+<section class="p"><div><h2>Cashflows</h2><p>Geplanter Free Cashflow to Firm.</p></div><div><div class="t"><table><tr><th>Mio. EUR</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr><tr><td>Umsatz</td><td>10.049</td><td>10.200</td><td>10.353</td><td>10.456</td><td>10.561</td></tr><tr><td>EBIT</td><td>1.357</td><td>1.326</td><td>1.294</td><td>1.255</td><td>1.162</td></tr><tr><td>NOPAT</td><td>950</td><td>928</td><td>906</td><td>878</td><td>813</td></tr><tr><td>Abschreibungen</td><td>301</td><td>306</td><td>311</td><td>366</td><td>422</td></tr><tr><td>Investitionen</td><td>-582</td><td>-591</td><td>-600</td><td>-606</td><td>-612</td></tr><tr><td>Veränderung Working Capital</td><td>56</td><td>69</td><td>61</td><td>3</td><td>3</td></tr><tr><td>Free Cashflow</td><td>725</td><td>712</td><td>677</td><td>641</td><td>627</td></tr></table></div><p class="m">Planwerte aus eigenen Annahmen.</p></div></section>
+<section class="p"><div><h2>Sensitivität</h2><p>Wert je Aktie bei anderen Kapitalkosten und anderem ewigen Wachstum.</p></div><div><div class="t"><table><tr><th>WACC / g</th><th>0,5 %</th><th>1,0 %</th><th>1,5 %</th><th>2,0 %</th><th>2,5 %</th></tr><tr><td>4,1 %</td><td>96</td><td>106</td><td>120</td><td>141</td><td>174</td></tr><tr><td>4,6 %</td><td>87</td><td>94</td><td>104</td><td>118</td><td>138</td></tr><tr><td>5,1 %</td><td>79</td><td>85</td><td class=x>92</td><td>102</td><td>115</td></tr><tr><td>5,6 %</td><td>74</td><td>78</td><td>84</td><td>91</td><td>100</td></tr><tr><td>6,1 %</td><td>69</td><td>72</td><td>77</td><td>82</td><td>89</td></tr></table></div><p class="m">Beispiel Beiersdorf: Wert je Aktie in EUR, Stichtag 31.12.2025. Vorläufiger Stand, keine Anlageempfehlung.</p></div></section>
+<section class="p"><div><h2>Grenzen</h2></div><div><p>Das Regressions-Beta ist mit 0,32 niedrig und erklärt wenig (R² rund 8 %). Rund 82 % des Unternehmenswerts liegen im Terminal Value. Die Peer-Daten sind noch nicht geprüft.</p></div></section>
+<section class="p"><div><h2>Download</h2></div><div><p><a class="dl" href="DCF_Beiersdorf.xlsm" download>Excel-Datei herunterladen</a></p><p class="m">.xlsm mit Makros. Windows sperrt Makros aus dem Internet zunächst.</p></div></section>
+</div>
+</main><script>
+const q=s=>[...document.querySelectorAll(s)],tabs=q('[role=tab]');
+tabs.forEach(t=>t.onclick=()=>tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.p).hidden=x!==t}));
+let i=0;const st=q('.step'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function show(){st.forEach((e,n)=>e.hidden=n!==i);prev.disabled=i===0;next.disabled=i===st.length-1}
+prev.onclick=()=>{i--;show()};next.onclick=()=>{i++;show()};show();
+if(location.hash==='#beiersdorf')tabs[1].click();
+</script>
+<footer class="m">© 2026 Felix Scholz</footer>
+</div>
+</body>
+</html>

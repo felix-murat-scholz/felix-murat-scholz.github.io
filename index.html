@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Felix Scholz</title>
+<style>
+:root{--bg:#f6f3ec;--ink:#1b1a17;--mut:#6d685e;--line:#cfc8ba;--acc:#1f4e8c;--hi:#dde6f2}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--ink:#ece8df;--mut:#a39d90;--line:#3b3831;--acc:#8fb6ea;--hi:#26344a}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Helvetica Neue",Inter,Arial,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 28px}
+a{color:var(--acc);text-underline-offset:4px}
+h1{font:400 clamp(44px,9vw,88px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;padding:80px 0 20px}
+.sub{font-size:20px;max-width:520px;padding-bottom:56px}
+.p{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;border-top:1px solid var(--ink);padding:36px 0 56px}
+h2{font:400 32px/1.2 Georgia,serif;margin-bottom:12px}
+.m{color:var(--mut);font-size:14px}.p p{margin-bottom:12px}
+.t{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:400;color:var(--mut)}th:first-child,td:first-child{text-align:left}
+td.x{background:var(--hi);font-weight:700}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+button{font:inherit;color:var(--mut);background:none;border:0;cursor:pointer;padding:10px 0}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.nav{display:flex;gap:28px;margin-top:20px}.nav button{color:var(--acc)}.nav button:disabled{opacity:.3;cursor:default}
+.dl{display:inline-block;border:1px solid var(--ink);color:var(--ink);padding:10px 20px;text-decoration:none;margin-bottom:10px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding:36px 0}.k b{display:block;font:400 34px Georgia,serif}
+footer{border-top:1px solid var(--line);padding:24px 0 48px}
+@media(max-width:760px){.p{grid-template-columns:1fr;gap:20px}h1{padding-top:48px}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Felix Scholz</h1><p class="sub">Finance-Werkzeuge, die ich nebenbei baue.</p>
+<main>
+<section class="p"><div><h2>DCF-Modell</h2><p>Excel-Vorlage zur Unternehmensbewertung. Abschlussdaten und Annahmen rein, Bewertung raus.</p><p><a href="dcf.html">Zum Projekt</a></p><p class="m">Excel, VBA. In Arbeit.</p></div><div><div class="t"><table><tr><th>WACC / g</th><th>0,5 %</th><th>1,0 %</th><th>1,5 %</th><th>2,0 %</th><th>2,5 %</th></tr><tr><td>4,1 %</td><td>96</td><td>106</td><td>120</td><td>141</td><td>174</td></tr><tr><td>4,6 %</td><td>87</td><td>94</td><td>104</td><td>118</td><td>138</td></tr><tr><td>5,1 %</td><td>79</td><td>85</td><td class=x>92</td><td>102</td><td>115</td></tr><tr><td>5,6 %</td><td>74</td><td>78</td><td>84</td><td>91</td><td>100</td></tr><tr><td>6,1 %</td><td>69</td><td>72</td><td>77</td><td>82</td><td>89</td></tr></table></div><p class="m">Beispiel Beiersdorf: Wert je Aktie in EUR, Stichtag 31.12.2025. Vorläufiger Stand, keine Anlageempfehlung.</p></div></section>
+<section class="p"><div><h2>Portfolio-Tracker</h2><p class="m">Excel</p></div><div><p>Mein Trade-Republic-Depot in Excel, die Kurse werden automatisch geholt.</p></div></section>
+</main>
+<footer class="m">© 2026 Felix Scholz</footer>
+</div>
+</body>
+</html>
