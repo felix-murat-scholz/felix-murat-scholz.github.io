@@ -13,7 +13,7 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 "Helvetica Neue",Inter,
 .w{max-width:1040px;margin:0 auto;padding:0 28px}
 a{color:var(--acc);text-underline-offset:4px}
 h1{font:400 clamp(44px,9vw,88px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;padding:80px 0 20px}
-.sub{font-size:20px;max-width:520px;padding-bottom:56px}
+.sub{font-size:20px;max-width:520px;padding-bottom:8px}
 .p{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;border-top:1px solid var(--ink);padding:36px 0 56px}
 h2{font:400 32px/1.2 Georgia,serif;margin-bottom:12px}
 .m{color:var(--mut);font-size:14px}.p p{margin-bottom:12px}
@@ -53,15 +53,74 @@ dt{font:400 24px ui-monospace,Consolas,monospace;min-width:4.6em}dd{font-size:15
 header.top nav{flex-wrap:wrap}header.top nav a,#th{white-space:nowrap}@media(max-width:760px){header.top nav{gap:14px}}
 #lang{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:13px}
 </style>
+<style>
+.stage{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:end;padding:36px 0 12px}
+.man{position:relative}.man svg{width:100%;display:block;color:var(--ink);overflow:visible}
+.say{background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.4;margin-bottom:10px;position:relative;min-height:66px}
+.say:after{content:"";position:absolute;left:70px;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.case{display:none}.fin .case{display:inline}.fin .bag{display:none}
+.arm{transform-origin:100px 120px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.arm.go{transform:rotate(-24deg)}
+.screen{border:10px solid var(--ink);border-radius:8px;container-type:inline-size;background:#fff;color:#14201b;aspect-ratio:16/9;position:relative;overflow:hidden;cursor:pointer}
+.s{position:absolute;inset:0;padding:4.5cqw 5cqw;font-size:1.9cqw;line-height:1.45;opacity:0;visibility:hidden;transform:translateX(6cqw);transition:.45s;display:flex;flex-direction:column}
+.s.on{opacity:1;visibility:visible;transform:none}
+.s h2{font:400 4.6cqw/1.15 Georgia,serif;margin:0 0 1.2cqw}.s small{font-size:1.4cqw;color:#7a857f}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:1.25cqw;color:#8a948e;border-top:1px solid #e2e6e1;padding-top:1cqw}
+.buzz{background:#0f3d2e;color:#fff}.buzz h2{font-size:6cqw}
+.tags{display:flex;flex-wrap:wrap;gap:1.2cqw;margin-top:3cqw}
+.tags i{font-style:normal;border:1px solid #6fd0a6;border-radius:99px;padding:.5cqw 1.6cqw;font-size:1.9cqw;animation:fl 3s ease-in-out infinite alternate}
+.tags i:nth-child(3n){background:#6fd0a6;color:#0f3d2e;animation-delay:-1s}.tags i:nth-child(3n+1){animation-delay:-2s}
+@keyframes fl{to{transform:translateY(-.7cqw)}}
+.buzz .foot{color:#8fbba8;border-color:#2b5c4b}
+.wf{display:flex;gap:2cqw;height:24cqw;margin-top:1cqw}.wf div{flex:1;position:relative}
+.wf b{position:absolute;left:0;right:0;background:#14664a;bottom:var(--b);height:var(--h);min-height:2px;transform-origin:bottom;transition:transform .7s .3s;transform:scaleY(0)}.s.on .wf b{transform:none}
+.wf .neg b{background:#c4694f}.wf .sum b{background:#14201b}
+.wf span{position:absolute;left:0;right:0;bottom:calc(var(--b) + var(--h) + .3cqw);text-align:center;font:1.5cqw ui-monospace,Consolas,monospace}
+.lbl{display:flex;gap:2cqw;font-size:1.25cqw;color:#5f6b65;text-align:center}.lbl div{flex:1}
+.go-btn{align-self:flex-start;background:#14664a;color:#fff!important;text-decoration:none;padding:.6cqw 1.8cqw;border-radius:4px;font-size:1.7cqw}
+.quant{background:#10151f;color:#e8ecf4}.quant .foot{border-color:#2a3244}
+.fun{display:grid;gap:1cqw;margin-top:2cqw;justify-items:center}
+.fun div{padding:1.1cqw;text-align:center;background:#1d2940;border:1px solid #4a6bb0;border-radius:4px;opacity:0;transform:translateY(-2cqw);transition:.4s}
+.s.on .fun div{opacity:1;transform:none}.s.on .fun div:nth-child(2){transition-delay:.25s}.s.on .fun div:nth-child(3){transition-delay:.5s}.s.on .fun div:nth-child(4){transition-delay:.75s}
+.wiz{display:grid;grid-template-columns:repeat(7,1fr);gap:.5cqw;margin:3cqw 0}.wiz div{background:#eef1ec;border-top:.7cqw solid #14664a;padding:1.2cqw .6cqw;height:14cqw;opacity:0;transform:translateY(2cqw);transition:.4s}.wiz b{display:block;font:400 3.6cqw Georgia,serif;color:#14664a}.wiz span{font-size:1.3cqw;line-height:1.3;display:block;hyphens:auto}
+.s.on .wiz div{opacity:1;transform:none}.s.on .wiz div:nth-child(2){transition-delay:0.12s}.s.on .wiz div:nth-child(3){transition-delay:0.24s}.s.on .wiz div:nth-child(4){transition-delay:0.36s}.s.on .wiz div:nth-child(5){transition-delay:0.48s}.s.on .wiz div:nth-child(6){transition-delay:0.60s}.s.on .wiz div:nth-child(7){transition-delay:0.72s}
+.end{align-items:center;justify-content:center;text-align:center}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 48px 242px;font-size:14px;color:var(--mut)}
+.bar2 button{border:1px solid var(--line);color:var(--ink);padding:6px 18px;margin-left:8px}.bar2 button:disabled{opacity:.3}
+.ph{text-align:center;gap:2cqw}.ph .box{border:2px dashed #a9b2ac;padding:1.2cqw 1cqw;font-size:2.4cqw;color:#5f6b65}.ph .big{font:400 6.2cqw Georgia,serif;color:#14201b;padding:4cqw 1cqw}
+.ph .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2cqw}.ph .row .box{font-size:1.9cqw}.ph .note{font-style:italic;color:#c4694f;margin:0}
+@media(max-width:760px){.wiz{grid-template-columns:1fr;gap:1.2cqw;margin:4cqw 0}.wiz div{height:auto;border-top:0;border-left:1.4cqw solid #14664a;padding:1.2cqw 2cqw;display:flex;gap:3cqw;align-items:baseline}.wiz b{font-size:4.5cqw}.wiz span{font-size:3.5cqw}.ph{gap:4cqw}.ph .box{font-size:4.2cqw}.ph .big{font-size:7.5cqw;padding:10cqw 1cqw}.ph .row{grid-template-columns:1fr}.ph .row .box{font-size:3.6cqw}.stage{grid-template-columns:1fr;padding-top:20px}.screen{order:-1;border-width:5px;aspect-ratio:4/5}.s{font-size:4cqw;padding:6cqw}.s h2{font-size:7.5cqw}.buzz h2{font-size:8.5cqw}.s small{font-size:3.2cqw}.tags{gap:2.4cqw;margin-top:6cqw}.tags i{font-size:3.8cqw;padding:1cqw 3cqw}.wf{height:62cqw;gap:1.5cqw;margin-top:5cqw}.wf span{font-size:3.2cqw}.lbl{gap:1.5cqw;font-size:2.5cqw;margin-bottom:4cqw}.go-btn{font-size:3.8cqw;padding:1.6cqw 4cqw}.foot{font-size:2.6cqw}.fun{gap:3cqw;margin-top:6cqw}.fun div{padding:3cqw 1cqw}.man{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:center}.man svg{order:-1}.say{margin:0;min-height:0}.say:after{left:-8px;top:50%;margin-top:-8px;bottom:auto;border:8px solid transparent;border-left:0;border-right-color:var(--ink)}.bar2{padding:4px 0 32px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="w">
 <header class="top"><a href="index.html"><strong>Felix Scholz</strong></a><nav><a href="projekte.html">Projekte</a><a href="vba.html">VBA-Code</a><a href="ueber.html">Über mich</a><a href="#kontakt">Kontakt</a><button id="lang">EN</button><button id="th">Hell / Dunkel</button></nav></header>
 <h1>Finance &amp; Accounting</h1><p class="sub">Projekte zu Unternehmensbewertung und Kapitalmärkten, die neben dem Studium entstanden sind.</p>
+<section style="margin-bottom:40px"><div class="stage"><div class="man"><div class="say" aria-live="polite"></div><svg viewBox="0 0 220 300" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Berater als Strichmännchen">
+<circle cx="100" cy="62" r="34"/><path d="M68 48q14-28 46-18q16 6 19 22q-30 2-42-14q-8 10-23 10z" fill="currentColor"/>
+<g stroke-width="3"><circle cx="90" cy="64" r="8"/><circle cx="114" cy="64" r="8"/><path d="M98 64h8M91 80q10 8 21 0"/></g>
+<path d="M100 96V190M100 190L74 280H58M100 190L128 280h16"/>
+<path d="M100 104l-9 10 6 8-7 40 10 12 10-12-7-40 6-8z" fill="#14664a" stroke="#14664a" stroke-width="2"/>
+<g class="bag"><path d="M100 122L64 156l8 34"/><rect x="50" y="190" width="44" height="30" rx="4" fill="currentColor" stroke="none"/><path d="M63 190v-7h18v7"/></g><g class="case"><path d="M100 122L62 160l-20 18"/><path d="M28 196v-18h28v18" stroke-width="4"/><rect x="12" y="196" width="60" height="74" rx="14" fill="#c9ced3" stroke-width="4"/><circle cx="32" cy="222" r="9" fill="#c4694f" stroke="none"/><rect x="40" y="238" width="22" height="13" rx="2" transform="rotate(-12 51 244)" fill="#14664a" stroke="none"/><circle cx="23" cy="276" r="5"/><circle cx="61" cy="276" r="5"/></g>
+<g class="arm"><path d="M100 120l42 14 34-22"/><path d="M176 112l36-26" stroke="#c4694f" stroke-width="3"/></g>
+<path d="M30 282H180" stroke-width="2" opacity=".35"/></svg></div><div class="screen"><div class="s ph on"><div class="box big">[Insert Buzzword]</div><div class="box">[Insert another Buzzword]</div><div class="row"><div class="box">[Insert Synergy]</div><div class="box">[Insert Value Add]</div><div class="box">[Insert Keyword]</div></div><p class="note">Hier klicken, um Mehrwert hinzuzufügen</p><div class="foot"><span>[Insert Company Name]</span><span>1</span></div></div>
+<div class="s"><h2>Die DCF-Vorlage: in sieben Schritten zur Bewertung</h2><small>Excel, VBA-Wizard · HGB und IFRS</small><div class="wiz"><div><b>1</b><span>Stammdaten</span></div><div><b>2</b><span>Kapitalmarkt und Bewertung</span></div><div><b>3</b><span>Abschlüsse</span></div><div><b>4</b><span>Peers</span></div><div><b>5</b><span>Prognose und Szenarien</span></div><div><b>6</b><span>Brücke und Quellen</span></div><div><b>7</b><span>Prüfen</span></div></div><p>CSV-Import, Zinsabruf und über 100 Prüfungen.</p><p style="margin-top:1.5cqw"><a class="go-btn" href="dcf.html">Zur Vorlage →</a></p><div class="foot"><span>Felix Scholz</span><span>2</span></div></div>
+<div class="s"><h2>Excel schlägt Bauchgefühl: Beiersdorf liegt bei 86 € je Aktie</h2><small>DCF-Modell · Excel, VBA · Überleitung in Mrd. €</small><div class="wf"><div class=""><b style="--b:0.0%;--h:12.4%"></b><span style="--b:0.0%;--h:12.4%">2,6</span></div><div class=""><b style="--b:12.4%;--h:58.8%"></b><span style="--b:12.4%;--h:58.8%">12,4</span></div><div class=""><b style="--b:71.2%;--h:21.1%"></b><span style="--b:71.2%;--h:21.1%">+4,4</span></div><div class="neg"><b style="--b:89.9%;--h:2.4%"></b><span style="--b:89.9%;--h:2.4%">−0,5</span></div><div class="sum"><b style="--b:0.0%;--h:89.9%"></b><span style="--b:0.0%;--h:89.9%">18,9</span></div></div><div class="lbl"><div>Barwert 2026–30</div><div>Terminal Value</div><div>Cash & Wertpapiere</div><div>Schulden u. a.</div><div>Eigenkapital</div></div><p style="margin-top:1cqw"><a class="go-btn" href="dcf.html#beiersdorf">Zum DCF-Modell →</a></p><div class="foot"><span>Base Case, Stichtag 31.12.2025, keine Anlageempfehlung</span><span>3</span></div></div>
+<div class="s end"><h2>Vielen Dank.<br>Fragen?</h2><p>Die nehmen wir gern offline.</p><p style="margin-top:2.5cqw"><a class="go-btn" href="https://www.linkedin.com/in/felix-murat-scholz/">Follow-up auf LinkedIn →</a></p><p style="margin-top:3cqw;font-style:italic;color:#8a948e;font-size:.75em">P.S.: Brauche noch einen Rimowa-Koffer.</p></div></div></div><div class="bar2"><span>Klicken, wischen oder Pfeiltasten · <span id="no"></span></span><span><button id="pv">←</button><button id="nx">Nächste Folie →</button></span></div></section>
 <main><h2 style="margin-bottom:20px">Im Fokus</h2><div class="car"><div id="tr"><article class="sl"><div><span class="no">Modell</span><h2>DCF-Modell</h2><p class="q">Was ist ein Unternehmen wert?</p><p>Eine Excel-Vorlage mit VBA-Zinsabruf von Bundesbank und FRED, durchgerechnet am Beispiel Beiersdorf.</p><p><a href="dcf.html">Ansehen →</a></p></div><div class="side"><p class="fl">So rechnet das Modell</p><dl><div><dt>01</dt><dd>Abschlüsse nach HGB oder IFRS</dd></div><div><dt>02</dt><dd>Planung in drei Szenarien</dd></div><div><dt>03</dt><dd>FCFF, WACC und Terminal Value</dd></div><div><dt>04</dt><dd>Multiples, Sensitivitäten, Prüfungen</dd></div></dl><p class="m">Beiersdorf Base Case: 86,43 € je Aktie, Kurs 93,68 €. Keine Anlageempfehlung.</p></div></article></div></div><p style="margin:-28px 0 56px"><a class="dl" href="projekte.html">Alle Projekte →</a></p></main>
 <footer class="m" id="kontakt">Kontakt: <a href="https://www.linkedin.com/in/felix-murat-scholz/">LinkedIn</a>, <a href="https://github.com/felix-murat-scholz">GitHub</a><br>© 2026 Felix Scholz</footer>
 </div>
 <script>document.getElementById('th').onclick=()=>{const d=document.documentElement.dataset,n=d.theme==='dark'?'light':'dark';d.theme=n;try{localStorage.setItem('t',n)}catch(e){}}</script>
+<script>
+(()=>{const s=[...document.querySelectorAll('.s')],arm=document.querySelector('.arm'),say=document.querySelector('.say'),pr=document.getElementById('pv'),nx=document.getElementById('nx'),no=document.getElementById('no');
+const L={de:['Die erste Folie ist, äh, noch in Abstimmung. Klick!','Sieben Schritte. Als Berater hätte ich zwölf Workstreams daraus gemacht.','Wie Sie hier klar sehen können: ein Wasserfall. Ohne Wasserfall keine Beratung.','Fragen? Gern per Mail, mein Flieger geht in 20 Minuten.'],en:['The first slide is, uh, still being aligned. Click!','Seven steps. As a consultant I would have made twelve workstreams out of it.','As you can clearly see here: a waterfall. No waterfall, no consulting.','Questions? Email me, my flight leaves in 20 minutes.']};const lg=()=>L[document.documentElement.lang==='en'?'en':'de'];
+let i=0,t;function go(n){i=Math.max(0,Math.min(s.length-1,n));document.querySelector('.man').classList.toggle('fin',i===s.length-1);s.forEach((e,k)=>e.classList.toggle('on',k===i));say.textContent=lg()[i];pr.disabled=!i;nx.disabled=i===s.length-1;no.textContent=(i+1)+' / '+s.length;arm.classList.add('go');clearTimeout(t);t=setTimeout(()=>arm.classList.remove('go'),500)}
+pr.onclick=()=>go(i-1);nx.onclick=()=>go(i+1);
+const sc=document.querySelector('.screen');let x=null;
+sc.onclick=e=>{if(!e.target.closest('a'))go(i===s.length-1?0:i+1)};
+sc.ontouchstart=e=>x=e.touches[0].clientX;sc.ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40){e.preventDefault();go(i+(d<0?1:-1))}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});new MutationObserver(()=>say.textContent=lg()[i]).observe(document.documentElement,{attributeFilter:['lang']});go(0)})();
+</script>
 <script src="i18n.js"></script>
 </body>
 </html>
