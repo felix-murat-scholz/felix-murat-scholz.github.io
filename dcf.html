@@ -53,11 +53,12 @@ dl div{display:flex;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1
 dt{font:400 24px ui-monospace,Consolas,monospace;min-width:4.6em}dd{font-size:15px;line-height:1.4}
 .sl:first-child dt{font-size:14px;min-width:2em;color:var(--acc)}
 header.top nav{flex-wrap:wrap}header.top nav a,#th{white-space:nowrap}@media(max-width:760px){header.top nav{gap:14px}}
+#lang{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:13px}
 </style>
 </head>
 <body>
 <div class="w">
-<header class="top"><a href="index.html"><strong>Felix Scholz</strong></a><nav><a href="projekte.html">Projekte</a><a href="vba.html">VBA-Code</a><a href="ueber.html">Über mich</a><a href="#kontakt">Kontakt</a><button id="th">Hell / Dunkel</button></nav></header>
+<header class="top"><a href="index.html"><strong>Felix Scholz</strong></a><nav><a href="projekte.html">Projekte</a><a href="vba.html">VBA-Code</a><a href="ueber.html">Über mich</a><a href="#kontakt">Kontakt</a><button id="lang">EN</button><button id="th">Hell / Dunkel</button></nav></header>
 <p style="padding-top:28px"><a href="index.html" style="color:var(--ink);text-decoration:none">← Zurück</a></p><h1>DCF-Modell</h1><p class="sub">Vom Jahresabschluss zum Wert je Aktie: eine Excel-Vorlage für HGB und IFRS, die durch die Eingabe führt und sich selbst prüft.</p>
 <main>
 <div class="tabs" role="tablist"><button role="tab" data-p="v" aria-selected="true">Das Modell</button><button role="tab" data-p="b" aria-selected="false">Beispiel Beiersdorf</button></div>
@@ -89,5 +90,6 @@ if(location.hash==='#beiersdorf')tabs[1].click();
 <footer class="m" id="kontakt">Kontakt: <a href="https://www.linkedin.com/in/felix-murat-scholz/">LinkedIn</a>, <a href="https://github.com/felix-murat-scholz">GitHub</a><br>© 2026 Felix Scholz</footer>
 </div>
 <script>document.getElementById('th').onclick=()=>{const d=document.documentElement.dataset,n=d.theme==='dark'?'light':'dark';d.theme=n;try{localStorage.setItem('t',n)}catch(e){}}</script>
+<script src="i18n.js"></script>
 </body>
 </html>

@@ -55,11 +55,12 @@ dt{font:400 24px ui-monospace,Consolas,monospace;min-width:4.6em}dd{font-size:15
 pre{background:var(--box);padding:20px;overflow:auto;max-height:70vh;font:13px/1.55 ui-monospace,Consolas,monospace;tab-size:4;margin:16px 0 40px}
 .f .dl{font-size:15px}.f>p{margin-top:20px}
 header.top nav{flex-wrap:wrap}header.top nav a,#th{white-space:nowrap}@media(max-width:760px){header.top nav{gap:14px}}
+#lang{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:13px}
 </style>
 </head>
 <body>
 <div class="w">
-<header class="top"><a href="index.html"><strong>Felix Scholz</strong></a><nav><a href="projekte.html">Projekte</a><a href="vba.html" aria-current="page">VBA-Code</a><a href="ueber.html">Über mich</a><a href="#kontakt">Kontakt</a><button id="th">Hell / Dunkel</button></nav></header>
+<header class="top"><a href="index.html"><strong>Felix Scholz</strong></a><nav><a href="projekte.html">Projekte</a><a href="vba.html" aria-current="page">VBA-Code</a><a href="ueber.html">Über mich</a><a href="#kontakt">Kontakt</a><button id="lang">EN</button><button id="th">Hell / Dunkel</button></nav></header>
 <h1>VBA-Code</h1><p class="sub">Die Makros des DCF-Modells zum Lesen oder Herunterladen.</p>
 <main><div class="tabs" role="tablist"><button role="tab" data-p="w" aria-selected="true">DCF-Wizard</button><button role="tab" data-p="m" aria-selected="false">Zinsabruf</button><button role="tab" data-p="s" aria-selected="false">Blattcode Inputs</button></div><div class="f" id="w"><p>Geführte Eingabe in sieben Schritten, CSV-Import und „Neue Firma“.</p><p><a class="dl" href="DCF_Wizard.bas" download>DCF_Wizard.bas herunterladen</a></p><pre tabindex="0"><code>Attribute VB_Name = "DCF_Wizard"
 Option Explicit
@@ -1044,5 +1045,6 @@ End Sub
 <footer class="m" id="kontakt">Kontakt: <a href="https://www.linkedin.com/in/felix-murat-scholz/">LinkedIn</a>, <a href="https://github.com/felix-murat-scholz">GitHub</a><br>© 2026 Felix Scholz</footer>
 </div>
 <script>document.getElementById('th').onclick=()=>{const d=document.documentElement.dataset,n=d.theme==='dark'?'light':'dark';d.theme=n;try{localStorage.setItem('t',n)}catch(e){}}</script>
+<script src="i18n.js"></script>
 </body>
 </html>
