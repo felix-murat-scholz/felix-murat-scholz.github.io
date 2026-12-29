@@ -1,0 +1,4 @@
+Private Sub Worksheet_Change(ByVal Target As Range)
+    If Intersect(Target, Me.Range("D147:D148")) Is Nothing Then Exit Sub
+    HorizontAnpassen
+End Sub

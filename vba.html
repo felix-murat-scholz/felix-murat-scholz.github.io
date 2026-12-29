@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VBA-Code – Felix Scholz</title>
+<script>var t;try{t=localStorage.getItem('t')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<style>
+:root{--bg:#fafaf7;--ink:#14201b;--mut:#5f6b65;--line:#d5dad4;--acc:#14664a;--hi:#dcebe2;--box:#eef1ec}
+[data-theme=dark]{--bg:#111815;--ink:#e6ebe6;--mut:#98a49e;--line:#2c3a33;--acc:#6fd0a6;--hi:#1f3a2e;--box:#18221d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Helvetica Neue",Inter,Arial,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 28px}
+a{color:var(--acc);text-underline-offset:4px}
+h1{font:400 clamp(44px,9vw,88px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;padding:80px 0 20px}
+.sub{font-size:20px;max-width:520px;padding-bottom:56px}
+.p{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;border-top:1px solid var(--ink);padding:36px 0 56px}
+h2{font:400 32px/1.2 Georgia,serif;margin-bottom:12px}
+.m{color:var(--mut);font-size:14px}.p p{margin-bottom:12px}
+.t{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:400;color:var(--mut)}th:first-child,td:first-child{text-align:left}
+td.x{background:var(--hi);font-weight:700}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+button{font:inherit;color:var(--mut);background:none;border:0;cursor:pointer;padding:10px 0}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.nav{display:flex;gap:28px;margin-top:20px}.nav button{color:var(--acc)}.nav button:disabled{opacity:.3;cursor:default}
+.dl{display:inline-block;border:1px solid var(--ink);color:var(--ink);padding:10px 20px;text-decoration:none;margin-bottom:10px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding:36px 0}.k b{display:block;font:400 34px Georgia,serif}
+footer{border-top:1px solid var(--line);padding:24px 0 48px}
+@media(max-width:760px){.p{grid-template-columns:1fr;gap:20px}h1{padding-top:48px}}
+header.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+header.top a{color:var(--ink);text-decoration:none}header.top nav{display:flex;gap:24px;align-items:center;font-size:15px}
+header.top nav a[aria-current]{color:var(--acc)}
+#th{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:13px}
+.no{display:block;color:var(--acc);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.res{background:var(--box);padding:28px}.res b{display:block;font:400 44px/1.2 Georgia,serif}.res div{margin:14px 0}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--acc)}
+.res b,.k b,td:not(:first-child){font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace}.res b,.k b{font-size:32px}
+.bt{display:flex;flex-wrap:wrap;gap:12px;padding-top:28px}.bt .dl{margin:0;font-size:15px}
+.car{background:var(--box);margin-bottom:56px}#tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;padding:40px}.sl p{margin-bottom:12px}.sl .q{font-size:19px}
+.side{border-left:1px solid var(--line);padding-left:32px}.side b{font:400 30px ui-monospace,Consolas,monospace}
+.ctl{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 40px}
+.ctl button{border:1px solid var(--line);color:var(--ink);width:44px;padding:8px 0;margin-left:10px}.ctl button:disabled{opacity:.3}
+@media(max-width:760px){.sl{grid-template-columns:1fr;gap:20px;padding:24px}.side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.ctl{padding:12px 24px}}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-bottom:56px}.g div{background:var(--box);padding:24px}.g h3{font:400 22px/1.3 Georgia,serif;margin-bottom:8px}.g p{font-size:15px}
+.g.two{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}@media(max-width:760px){.g.two{grid-template-columns:1fr}}.p table{font-size:14px}.p th,.p td{padding:8px 4px}
+.fl{color:var(--mut);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+dl div{display:flex;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}dl{margin-bottom:12px}
+dt{font:400 24px ui-monospace,Consolas,monospace;min-width:4.6em}dd{font-size:15px;line-height:1.4}
+.sl:first-child dt{font-size:14px;min-width:2em;color:var(--acc)}
+pre{background:var(--box);padding:20px;overflow:auto;max-height:70vh;font:13px/1.55 ui-monospace,Consolas,monospace;tab-size:4;margin:16px 0 40px}
+.f .dl{font-size:15px}.f>p{margin-top:20px}
+header.top nav{flex-wrap:wrap}header.top nav a,#th{white-space:nowrap}@media(max-width:760px){header.top nav{gap:14px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="top"><a href="index.html"><strong>Felix Scholz</strong></a><nav><a href="projekte.html">Projekte</a><a href="vba.html" aria-current="page">VBA-Code</a><a href="ueber.html">Über mich</a><a href="#kontakt">Kontakt</a><button id="th">Hell / Dunkel</button></nav></header>
+<h1>VBA-Code</h1><p class="sub">Die Makros des DCF-Modells zum Lesen oder Herunterladen.</p>
+<main><div class="tabs" role="tablist"><button role="tab" data-p="w" aria-selected="true">DCF-Wizard</button><button role="tab" data-p="m" aria-selected="false">Zinsabruf</button><button role="tab" data-p="s" aria-selected="false">Blattcode Inputs</button></div><div class="f" id="w"><p>Geführte Eingabe in sieben Schritten, CSV-Import und „Neue Firma“.</p><p><a class="dl" href="DCF_Wizard.bas" download>DCF_Wizard.bas herunterladen</a></p><pre tabindex="0"><code>Attribute VB_Name = "DCF_Wizard"
+Option Explicit
+
+' Gefuehrte Eingabe ohne eigene Eingabeblaetter: Jeder Wert steht nur dort, wo das Modell ihn liest.
+Private Const INP As String = "Inputs"
+Private Const START As String = "Start"
+Private Const P_FIRST As Long = 60
+Private Const P_LAST As Long = 79
+Private Const P_COLS As Long = 23
+Private Const SCHRITTE As Long = 7
+
+Public Sub WizardKnopfAnlegen()
+    Dim ws As Worksheet, s As Shape
+    Set ws = ThisWorkbook.Worksheets(INP)
+    ws.Unprotect
+    On Error Resume Next
+    ws.Shapes("btnDCFWizard").Delete
+    On Error GoTo 0
+    Set s = Knopf(ws, ws.Range("F3").Left, ws.Range("F3").Top, "DCF-Wizard starten", "StartWizard")
+    s.Name = "btnDCFWizard"
+End Sub
+
+Public Sub StartWizard()
+    Dim ws As Worksheet, n
+    ' Blaetter frueherer Wizard-Versionen entfernen
+    Application.DisplayAlerts = False
+    On Error Resume Next
+    For Each n In Array("Wizard", "Wizard_Abschluss", "Wizard_Peers", START)
+        ThisWorkbook.Worksheets(n).Delete
+    Next n
+    ThisWorkbook.Names("wzDetail").Delete
+    ThisWorkbook.Names("wzUebergang").Delete
+    ThisWorkbook.Names("wzJahr").Delete
+    On Error GoTo 0
+    Application.DisplayAlerts = True
+    Set ws = ThisWorkbook.Worksheets.Add(After:=ThisWorkbook.Worksheets("Index"))
+    ws.Name = START
+    ActiveWindow.DisplayGridlines = False
+    ws.Cells.Font.Name = "Arial"
+    ws.Cells.Font.Size = 10
+    ws.Columns("A").ColumnWidth = 3
+    ws.Columns("B").ColumnWidth = 5
+    ws.Columns("C").ColumnWidth = 34
+    ws.Columns("D").ColumnWidth = 14
+    ws.Columns("E").ColumnWidth = 95
+    ws.Columns("F").ColumnWidth = 22
+    ws.Range("B2").Value = "DCF-Wizard"
+    ws.Range("B2").Font.Size = 18
+    ws.Range("B2").Font.Bold = True
+    ws.Range("B3").Value = Uml("Eingaben direkt im Modell. Gelbe Zellen sind Pflichtfelder und noch leer. Weiter mit Tab.")
+    ws.Rows(4).RowHeight = 34
+    Knopf ws, ws.Range("C4").Left, ws.Range("C4").Top + 3, "Neue Firma (alles leeren)", "NeueFirma"
+    Knopf ws, ws.Range("E4").Left, ws.Range("E4").Top + 3, "Weiter beim ersten offenen Schritt", "ErsterOffener"
+    ws.Range("B6:F6").Value = Array("Nr.", "Schritt", "Status", "Fehlt", "")
+    With ws.Range("B6:F6")
+        .Interior.Color = RGB(31, 56, 100)
+        .Font.Color = RGB(255, 255, 255)
+        .Font.Bold = True
+    End With
+    Dim i As Long
+    For i = 1 To SCHRITTE
+        ws.Rows(6 + i).RowHeight = 46
+        ws.Cells(6 + i, 2).Value = i
+        ws.Cells(6 + i, 3).Value = Titel(i)
+        ws.Cells(6 + i, 5).WrapText = True
+        ws.Range(ws.Cells(6 + i, 2), ws.Cells(6 + i, 6)).VerticalAlignment = xlCenter
+        ws.Range(ws.Cells(6 + i, 2), ws.Cells(6 + i, 6)).Borders(xlEdgeBottom).Color = RGB(200, 200, 200)
+        Knopf ws, ws.Cells(6 + i, 6).Left + 4, ws.Cells(6 + i, 6).Top + 3, Uml("{Oe}ffnen"), "Oeffne" &amp; i
+    Next i
+    i = 8 + SCHRITTE
+    ws.Rows(i).RowHeight = 34
+    Knopf(ws, ws.Cells(i, 3).Left, ws.Cells(i, 3).Top + 3, "CSV-Vorlagen und KI-Prompts", "VorlagenErzeugen").Width = 175
+    Knopf ws, ws.Cells(i, 4).Left + 40, ws.Cells(i, 3).Top + 3, Uml("Abschl{ue}sse aus CSV"), "AbschlussImport"
+    Knopf ws, ws.Cells(i, 5).Left + 90, ws.Cells(i, 3).Top + 3, "Peers aus CSV", "PeerImport"
+    Knopf ws, ws.Cells(i, 5).Left + 270, ws.Cells(i, 3).Top + 3, "Zins laden", "ZinsLaden"
+    Knopf(ws, ws.Cells(i + 2, 3).Left, ws.Cells(i + 2, 3).Top, "Abschliessen (Wizard entfernen)", "Abschliessen").Width = 190
+    StatusAktualisieren
+    ws.Activate
+    NeuZeichnen
+End Sub
+
+Private Function Titel(i As Long) As String
+    Titel = Uml(Choose(i, "Stammdaten", "Kapitalmarkt und Bewertung", "Abschl{ue}sse", "Peers", _
+        "Prognose und Szenarien", "Br{ue}cke und Quellen", "Pr{ue}fen"))
+End Function
+
+Public Sub Oeffne1(): Schritt 1: End Sub
+Public Sub Oeffne2(): Schritt 2: End Sub
+Public Sub Oeffne3(): Schritt 3: End Sub
+Public Sub Oeffne4(): Schritt 4: End Sub
+Public Sub Oeffne5(): Schritt 5: End Sub
+Public Sub Oeffne6(): Schritt 6: End Sub
+Public Sub Oeffne7(): Schritt 7: End Sub
+
+' ---------- Eingabezellen ----------
+Private Function Eingabefelder(i As Long) As String
+    Select Case i
+        Case 1: Eingabefelder = "D7:D13,D15:D18,D164"
+        Case 2: Eingabefelder = "D21:D31,D33:D36,D38,D41:D42,D139,D142:D144"
+        Case 4: Eingabefelder = "B60:X79"
+        Case 5: Eingabefelder = "D147:D148,D151:O161,D84:D90,D93:D99,D118,D123"
+        Case 6: Eingabefelder = "D40,D43:D50,D53:D56,D119:D122"
+    End Select
+End Function
+
+Private Function Pflicht(i As Long) As String
+    Dim p As String, ws As Worksheet
+    Set ws = ThisWorkbook.Worksheets(INP)
+    Select Case i
+        Case 1: p = "D7,D8,D9,D10,D11,D12,D15,D16,D164"
+        Case 2
+            p = "D22,D23,D28,D29,D33,D34,D35,D36"
+            If CStr(ws.Range("D24").Value) = "Manual" Then p = p &amp; ",D25"
+            If CStr(ws.Range("D26").Value) = "Manual" Then p = p &amp; ",D27"
+            If CStr(ws.Range("D142").Value) = "Manual" Then p = p &amp; ",D143,D144"
+        Case 6: p = "D53,D54"
+    End Select
+    Pflicht = p
+End Function
+
+' Liefert die fehlenden Angaben eines Schritts, erste = erste offene Zelle
+Private Function Fehlt(i As Long, erste As Range) As String
+    Dim ws As Worksheet, c As Range, t As String, src As Worksheet
+    Dim r As Long, j As Long, n As Long, k As Long, soll As Long
+    Set ws = ThisWorkbook.Worksheets(INP)
+    Set erste = Nothing
+    If Pflicht(i) &lt;&gt; "" Then
+        For Each c In ws.Range(Pflicht(i)).Cells
+            If IsEmpty(c.Value) Then
+                If erste Is Nothing Then Set erste = c
+                t = t &amp; CStr(c.Offset(0, -2).Value) &amp; "; "
+            End If
+        Next c
+    End If
+    Select Case i
+        Case 3
+            Select Case UCase$(Trim$(CStr(ws.Range("D10").Value)))
+                Case "IFRS": Set src = ThisWorkbook.Worksheets("Source IFRS")
+                Case "HGB": Set src = ThisWorkbook.Worksheets("Source HGB")
+                Case Else: Fehlt = Uml("Zuerst Rechnungslegung in Schritt 1 w{ae}hlen"): Exit Function
+            End Select
+            soll = Val(CStr(ws.Range("D164").Value))
+            If soll &lt; 3 Or soll &gt; 6 Then Fehlt = "Zuerst Anzahl Ist-Jahre in Schritt 1 (3 bis 6)": Exit Function
+            ' Umsatz steht in Zeile 51, Jahre rechtsbuendig in D:I
+            For j = 4 To 9
+                If Not IsEmpty(src.Cells(51, j).Value) Then
+                    n = n + 1
+                    If j &lt; 10 - soll Then k = k + 1
+                ElseIf j &gt;= 10 - soll Then
+                    If erste Is Nothing Then Set erste = src.Cells(9, j)
+                End If
+            Next j
+            If n &lt;&gt; soll Or k &gt; 0 Then
+                t = "Umsatz in " &amp; n &amp; " Jahren, erwartet " &amp; soll &amp; " (rechtsb" &amp; ChrW(252) &amp; "ndig bis Spalte I)"
+                If erste Is Nothing Then Set erste = src.Range("D9")
+            End If
+        Case 4
+            For r = P_FIRST To P_LAST
+                If Application.WorksheetFunction.CountA(ws.Range("B" &amp; r &amp; ":X" &amp; r)) &gt; 0 Then
+                    If IsEmpty(ws.Cells(r, 2).Value) Or IsEmpty(ws.Cells(r, 3).Value) Or IsEmpty(ws.Cells(r, 4).Value) Then
+                        t = t &amp; "Zeile " &amp; r &amp; ": ID, Include oder Name; "
+                        If erste Is Nothing Then Set erste = ws.Cells(r, 2)
+                    Else
+                        n = n + 1
+                    End If
+                End If
+            Next r
+            soll = Val(CStr(ws.Range("D102").Value))
+            If n &lt; soll Then
+                t = t &amp; n &amp; " Peers, mindestens " &amp; soll
+                If erste Is Nothing Then Set erste = ws.Range("B" &amp; P_FIRST)
+            End If
+        Case 5
+            r = Val(CStr(ws.Range("D147").Value))
+            j = Val(CStr(ws.Range("D148").Value))
+            If r &lt; 3 Or r &gt; 10 Or j &lt; 0 Or r + j &lt; 5 Or r + j &gt; 10 Then
+                t = Uml("Detailjahre 3 bis 10, zusammen mit {Ue}bergang 5 bis 10")
+                Set erste = ws.Range("D147")
+            End If
+    End Select
+    Fehlt = t
+End Function
+
+Public Sub StatusAktualisieren()
+    Dim ws As Worksheet, i As Long, t As String, erste As Range
+    On Error Resume Next
+    Set ws = ThisWorkbook.Worksheets(START)
+    On Error GoTo 0
+    If ws Is Nothing Then Exit Sub
+    Application.Calculate
+    For i = 1 To SCHRITTE
+        If i = 7 Then
+            t = ThisWorkbook.Worksheets("Valuation Summary").Range("B6").Text
+            ws.Cells(6 + i, 4).Value = ""
+        Else
+            t = Fehlt(i, erste)
+            ws.Cells(6 + i, 4).Value = IIf(t = "", Uml("vollst{ae}ndig"), "offen")
+            ws.Cells(6 + i, 4).Font.Color = IIf(t = "", RGB(0, 128, 0), RGB(192, 0, 0))
+            ' leere Treiber sind erlaubt, das Modell nimmt dann den historischen Median
+            If i = 5 And t = "" Then
+                If Application.WorksheetFunction.Count(ThisWorkbook.Worksheets(INP).Range("D151:M161")) = 0 Then
+                    ws.Cells(6 + i, 4).Value = "Standardwerte"
+                    ws.Cells(6 + i, 4).Font.Color = RGB(197, 90, 17)
+                    t = "Keine eigenen Annahmen: Das Modell nutzt die historischen Mediane."
+                End If
+            End If
+        End If
+        ws.Cells(6 + i, 5).Value = Left$(t, 250)
+    Next i
+End Sub
+
+' ---------- Navigation ----------
+Private Function Blatt(i As Long) As Worksheet
+    Select Case i
+        Case 3
+            If UCase$(Trim$(CStr(ThisWorkbook.Worksheets(INP).Range("D10").Value))) = "HGB" Then
+                Set Blatt = ThisWorkbook.Worksheets("Source HGB")
+            Else
+                Set Blatt = ThisWorkbook.Worksheets("Source IFRS")
+            End If
+        Case 7: Set Blatt = ThisWorkbook.Worksheets("Model Checks")
+        Case Else: Set Blatt = ThisWorkbook.Worksheets(INP)
+    End Select
+End Function
+
+Private Sub Schritt(i As Long)
+    Dim ws As Worksheet, ziel As Range, erste As Range, c As Range, x As Double, oben As Double
+    SchutzAus
+    ThisWorkbook.Names.Add Name:="wzSchritt", RefersTo:="=" &amp; i, Visible:=False
+    Set ws = Blatt(i)
+    ws.Activate
+    If i = 7 Then
+        Application.CalculateFull
+        Set ziel = ws.Range("B10")
+    Else
+        If Fehlt(i, erste) &lt;&gt; "" Then Set ziel = erste
+        If ziel Is Nothing Then
+            If i = 3 Then Set ziel = ws.Range("I9") Else Set ziel = ws.Range(Eingabefelder(i)).Cells(1, 1)
+        End If
+        EingabenFreigeben ws, i
+        PflichtMarkieren ws, i
+    End If
+    Application.Goto ws.Cells(Application.WorksheetFunction.Max(1, ziel.Row - 6), 1), True
+    ' Navigationsknoepfe in den sichtbaren Bereich legen
+    x = ws.Range("F1").Left
+    If ws.Name &lt;&gt; INP Then x = ws.Range("M1").Left
+    If i = 7 Then x = ws.Range("I1").Left
+    If i = 4 Then x = ws.Range("H1").Left
+    oben = ws.Rows(ActiveWindow.ScrollRow).Top + 4
+    If i = 4 Then oben = ws.Rows(P_FIRST - 3).Top
+    Knopf(ws, x, oben, Uml("Zur{ue}ck"), "Zurueck").Name = "wzZurueck"
+    Knopf(ws, x + 134, oben, IIf(i = SCHRITTE, Uml("Zur {Ue}bersicht"), "Weiter"), "Weiter").Name = "wzWeiter"
+    Knopf(ws, x + 268, oben, Uml("{Ue}bersicht"), "Uebersicht").Name = "wzStart"
+    ziel.Select
+    If i &lt; 7 Then
+        ws.Protect DrawingObjects:=False, Contents:=True, UserInterfaceOnly:=True
+        ws.EnableSelection = xlUnlockedCells
+    End If
+End Sub
+
+Private Sub EingabenFreigeben(ws As Worksheet, i As Long)
+    Dim c As Range
+    ws.Cells.Locked = True
+    If i = 3 Then
+        For Each c In ws.Range("D9:I130").Cells
+            If IstEingabe(c) And Trim$(CStr(ws.Cells(c.Row, 2).Value)) &lt;&gt; "" And IstPosition(ws, c.Row) Then c.Locked = False
+        Next c
+        ws.Range("D7").Locked = False
+    Else
+        For Each c In ws.Range(Eingabefelder(i)).Cells
+            If IstEingabe(c) Then c.MergeArea.Locked = False
+        Next c
+    End If
+End Sub
+
+' Gelb = Pflichtfeld leer; die urspruengliche Fuellfarbe kommt beim Verlassen zurueck
+Private Sub PflichtMarkieren(ws As Worksheet, i As Long)
+    Dim c As Range
+    If Pflicht(i) = "" Then Exit Sub
+    For Each c In ws.Range(Pflicht(i)).Cells
+        If IsEmpty(c.Value) Then c.Interior.Color = RGB(255, 255, 0)
+    Next c
+End Sub
+
+Private Sub SchutzAus()
+    Dim n, c As Range, ws As Worksheet, k
+    For Each n In Array(INP, "Source IFRS", "Source HGB", "Model Checks")
+        Set ws = ThisWorkbook.Worksheets(n)
+        ws.Unprotect
+        ws.EnableSelection = xlNoRestrictions
+        On Error Resume Next
+        ws.Shapes("wzZurueck").Delete
+        ws.Shapes("wzWeiter").Delete
+        ws.Shapes("wzStart").Delete
+        On Error GoTo 0
+    Next n
+    For Each k In Array(1, 2, 6)
+        For Each c In ThisWorkbook.Worksheets(INP).Range(Pflicht(CLng(k)) &amp; ",D25,D27,D143,D144").Cells
+            If c.Interior.Color = RGB(255, 255, 0) And Not IsEmpty(c.Value) Then c.Interior.Color = RGB(238, 243, 251)
+        Next c
+    Next k
+End Sub
+
+Private Function Aktuell() As Long
+    On Error Resume Next
+    Aktuell = Val(Mid$(ThisWorkbook.Names("wzSchritt").RefersTo, 2))
+    On Error GoTo 0
+    If Aktuell &lt; 1 Or Aktuell &gt; SCHRITTE Then Aktuell = 1
+End Function
+
+Public Sub Weiter()
+    Dim i As Long, t As String, erste As Range
+    i = Aktuell()
+    If i = SCHRITTE Then Uebersicht: Exit Sub
+    Application.Calculate
+    t = Fehlt(i, erste)
+    If t &lt;&gt; "" Then
+        If MsgBox("Noch offen: " &amp; Left$(t, 600) &amp; vbCrLf &amp; vbCrLf &amp; "Trotzdem weiter?", vbYesNo + vbDefaultButton2 + vbExclamation) &lt;&gt; vbYes Then
+            If Not erste Is Nothing Then Schritt i
+            Exit Sub
+        End If
+    End If
+    If i = 5 Then HorizontAnpassen
+    Schritt i + 1
+End Sub
+
+Public Sub Zurueck()
+    If Aktuell() = 1 Then Uebersicht Else Schritt Aktuell() - 1
+End Sub
+
+Public Sub Uebersicht()
+    SchutzAus
+    StatusAktualisieren
+    ThisWorkbook.Worksheets(START).Activate
+    NeuZeichnen
+End Sub
+
+' Excel zeichnet Formen nach Blattwechseln per Makro manchmal nicht neu
+Private Sub NeuZeichnen()
+    Application.ScreenUpdating = True
+    DoEvents
+    ActiveWindow.SmallScroll Down:=1
+    ActiveWindow.SmallScroll Up:=1
+End Sub
+
+Public Sub ErsterOffener()
+    Dim i As Long, erste As Range
+    For i = 1 To 6
+        If Fehlt(i, erste) &lt;&gt; "" Then Schritt i: Exit Sub
+    Next i
+    Schritt 7
+End Sub
+
+' ---------- Abschluss vor der Abgabe ----------
+Public Sub Abschliessen()
+    Dim t As String, c As Range, k
+    Application.CalculateFull
+    t = Uml("Startseite und Wizard-Kn{oe}pfe entfernen? Deine Eingaben bleiben erhalten.")
+    If ThisWorkbook.Worksheets("Model Checks").Range("G9").Text Like "PASS*" = False Then
+        t = Uml("Achtung: Die Model Checks sind noch nicht bestanden.") &amp; vbCrLf &amp; vbCrLf &amp; t
+    End If
+    If MsgBox(t, vbYesNo + vbDefaultButton2 + vbQuestion) &lt;&gt; vbYes Then Exit Sub
+    SchutzAus
+    ' gelbe Markierung auch bei leeren Feldern zuruecknehmen
+    For Each k In Array(1, 2, 6)
+        For Each c In ThisWorkbook.Worksheets(INP).Range(Pflicht(CLng(k)) &amp; ",D25,D27,D143,D144").Cells
+            If c.Interior.Color = RGB(255, 255, 0) Then c.Interior.Color = RGB(238, 243, 251)
+        Next c
+    Next k
+    ThisWorkbook.Worksheets("Valuation Summary").Activate
+    Application.DisplayAlerts = False
+    On Error Resume Next
+    ThisWorkbook.Worksheets(INP).Shapes("btnDCFWizard").Delete
+    ThisWorkbook.Names("wzSchritt").Delete
+    ThisWorkbook.Worksheets(START).Delete
+    On Error GoTo 0
+    Application.DisplayAlerts = True
+    MsgBox "Wizard entfernt. Neu starten mit Alt+F8, StartWizard."
+End Sub
+
+' ---------- Neue Firma ----------
+Public Sub NeueFirma()
+    Dim ws As Worksheet, n As Long, fehler As String
+    If MsgBox(Uml("ALLE firmenbezogenen Eingaben, Notizen, Kommentare, Peers, Abschl{ue}sse und Quellenangaben werden gel{oe}scht. " &amp; _
+        "Das l{ae}sst sich nicht r{ue}ckg{ae}ngig machen. Vorher unter neuem Namen speichern. Jetzt leeren?"), _
+        vbYesNo + vbDefaultButton2 + vbCritical) &lt;&gt; vbYes Then Exit Sub
+    SchutzAus
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    Application.Calculation = xlCalculationManual
+    On Error GoTo abbruch
+
+    Set ws = ThisWorkbook.Worksheets(INP)
+    Leeren ws.Range("D7:D13,D15:D18,D21:D23,D25,D27,D33:D36,D38,D41:D42,D46:D48,D53:D56"), n, fehler
+    Leeren ws.Range("E22,E23,E26,E123,D123,D143:D144,D164"), n, fehler
+    Leeren ws.Range("B60:X79,D84:D90,D93:D99,D151:O161"), n, fehler
+    ws.Range("D147").Value = 5
+    ws.Range("D148").Value = 0
+
+    NurZahlenLeeren ThisWorkbook.Worksheets("Source IFRS").Range("D9:I130"), n, fehler
+    NurZahlenLeeren ThisWorkbook.Worksheets("Source HGB").Range("D9:I130"), n, fehler
+    Leeren ThisWorkbook.Worksheets("Peer Data").Range("AC9:AC28"), n, fehler
+    Leeren ThisWorkbook.Worksheets("Non-Operating Assets").Range("B9:J21"), n, fehler
+    Leeren ThisWorkbook.Worksheets("Data Sources").Range("B6:D20"), n, fehler
+    ' Pruefvermerke gehoeren zur alten Firma
+    On Error Resume Next
+    ThisWorkbook.Names("Review_Ack").RefersToRange.ClearContents
+    On Error GoTo abbruch
+    Leeren ThisWorkbook.Worksheets("Model Checks").Range("B149:H149"), n, fehler
+    ' manuell eingetragene Kursreihen
+    Set ws = ThisWorkbook.Worksheets("Raw Market Data")
+    Leeren ws.Range("B10:V142"), n, fehler
+    ws.Range("B8:V8").Value = "Stock History"
+
+    KommentareLoeschen
+    ThisWorkbook.Worksheets("Valuation Summary").Range("C5").Value = "Base"
+
+    Application.Calculation = xlCalculationAutomatic
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    HorizontAnpassen
+    LetztesJahrFragen
+    Uebersicht
+    If fehler = "" Then
+        MsgBox n &amp; Uml(" Zellen geleert. Fehlerwerte im Modell sind normal, bis die neuen Daten eingegeben sind.")
+    Else
+        MsgBox n &amp; " Zellen geleert. NICHT geleert:" &amp; vbCrLf &amp; Left$(fehler, 700)
+    End If
+    Exit Sub
+abbruch:
+    Application.Calculation = xlCalculationAutomatic
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    MsgBox "Abbruch beim Leeren: " &amp; Err.Description &amp; ". Datei ohne Speichern schliessen."
+End Sub
+
+' Die Jahresspalten D:I enden mit dem letzten Ist-Jahr, D7 ist das erste
+Private Sub LetztesJahrFragen()
+    Dim t As String
+    t = Trim$(InputBox("Letztes Ist-Jahr der neuen Firma (JJJJ):", "Neue Firma", CStr(Year(Date) - 1)))
+    If Not t Like "####" Then Exit Sub
+    ThisWorkbook.Worksheets("Source IFRS").Range("D7").Value = Val(t) - 5
+    ThisWorkbook.Worksheets("Source HGB").Range("D7").Value = Val(t) - 5
+End Sub
+
+' Zelle fuer Zelle: leere Zellen stoeren nicht, Formeln mit Bezug bleiben stehen
+Private Sub Leeren(rg As Range, n As Long, fehler As String)
+    Dim c As Range
+    For Each c In rg.Cells
+        If Not IsEmpty(c.Value) Or c.HasFormula Then
+            If IstEingabe(c) Then
+                On Error Resume Next
+                c.MergeArea.ClearContents
+                If Err.Number = 0 Then n = n + 1 Else fehler = fehler &amp; c.Parent.Name &amp; "!" &amp; c.Address(False, False) &amp; vbCrLf
+                Err.Clear
+                On Error GoTo 0
+            End If
+        End If
+    Next c
+End Sub
+
+' Abschluesse: nur Zahlen, damit Beschriftungen stehen bleiben
+Private Sub NurZahlenLeeren(rg As Range, n As Long, fehler As String)
+    Dim c As Range
+    For Each c In rg.Cells
+        If IstEingabe(c) And Not IsEmpty(c.Value) Then
+            If c.HasFormula Or VarType(c.Value2) = vbDouble Then Leeren c, n, fehler
+        End If
+    Next c
+End Sub
+
+Private Sub KommentareLoeschen()
+    Dim ws As Worksheet, i As Long
+    For Each ws In ThisWorkbook.Worksheets
+        ws.Unprotect
+        On Error Resume Next
+        For i = ws.Comments.Count To 1 Step -1
+            ws.Comments(i).Delete
+        Next i
+        For i = ws.CommentsThreaded.Count To 1 Step -1
+            ws.CommentsThreaded(i).Delete
+        Next i
+        On Error GoTo 0
+    Next ws
+End Sub
+
+Private Function Knopf(ws As Worksheet, x As Double, y As Double, titelText As String, makro As String) As Shape
+    Dim s As Shape
+    Set s = ws.Shapes.AddShape(5, x, y, 128, 28)
+    s.Fill.ForeColor.RGB = RGB(197, 90, 17)
+    s.Line.Visible = False
+    s.Placement = xlFreeFloating
+    With s.TextFrame2.TextRange
+        .Text = titelText
+        .Font.Size = 10
+        .Font.Fill.ForeColor.RGB = RGB(255, 255, 255)
+        .ParagraphFormat.Alignment = 2
+    End With
+    s.TextFrame2.VerticalAnchor = 3
+    s.OnAction = makro
+    Set Knopf = s
+End Function
+
+' Umlaute, weil die .bas-Datei nur ASCII enthaelt
+Private Function Uml(ByVal s As String) As String
+    s = Replace(s, "{ae}", ChrW(228))
+    s = Replace(s, "{oe}", ChrW(246))
+    s = Replace(s, "{ue}", ChrW(252))
+    s = Replace(s, "{Ue}", ChrW(220))
+    s = Replace(s, "{Oe}", ChrW(214))
+    s = Replace(s, "{Ae}", ChrW(196))
+    s = Replace(s, "{ss}", ChrW(223))
+    Uml = s
+End Function
+
+' ---------- 2: Vorlagen und Prompts ----------
+Public Sub VorlagenErzeugen()
+    Dim ordner As String, ws As Worksheet, jahr As String, j As Long, r As Long, k As Long
+    Dim csv As String, p As String, kopf As String
+    ordner = Environ$("TEMP") &amp; "\"
+    jahr = Trim$(InputBox("Letztes Ist-Jahr (JJJJ):", "CSV-Vorlagen", CStr(Year(Date) - 1)))
+    If jahr = "" Then Exit Sub
+    If Not jahr Like "####" Then MsgBox "Geschaeftsjahr als JJJJ.": Exit Sub
+    ' ohne Angabe in Inputs D10 gilt IFRS
+    If UCase$(Trim$(CStr(ThisWorkbook.Worksheets(INP).Range("D10").Value))) = "HGB" Then
+        Set ws = ThisWorkbook.Worksheets("Source HGB")
+    Else
+        Set ws = ThisWorkbook.Worksheets("Source IFRS")
+    End If
+
+    csv = "Zeile;Position"
+    For j = 5 To 0 Step -1
+        csv = csv &amp; ";" &amp; (Val(jahr) - j)
+    Next j
+    kopf = csv
+    For r = 9 To 130
+        If IstPosition(ws, r) Then
+            csv = csv &amp; vbCrLf &amp; r &amp; ";" &amp; Replace(CStr(ws.Cells(r, 2).Value), ";", ",") &amp; String$(6, ";")
+        End If
+    Next r
+
+    Dim norm As String
+    norm = Trim$(ThisWorkbook.Worksheets(INP).Range("D10").Value &amp; " " &amp; ThisWorkbook.Worksheets(INP).Range("D11").Value)
+    If norm = "" Then norm = "Konzernabschluss (nicht Einzelabschluss)"
+    p = ""
+    p = p &amp; Uml("Erstelle aus den beigef{ue}gten Jahresabschl{ue}ssen eine CSV-Datei mit den Posten unten.") &amp; vbCrLf
+    p = p &amp; Uml("Regeln:") &amp; vbCrLf
+    p = p &amp; Uml("- Zeilen, Zeilennummern, Postennamen, Reihenfolge und Kopfzeile unver{ae}ndert lassen. Trennzeichen ;") &amp; vbCrLf
+    p = p &amp; Uml("- ") &amp; norm &amp; Uml(". Alle Werte in Millionen der Berichtsw{ae}hrung.") &amp; vbCrLf
+    p = p &amp; Uml("- Dezimalpunkt, keine Tausendertrennzeichen, keine W{ae}hrungszeichen.") &amp; vbCrLf
+    p = p &amp; Uml("- Aufwendungen und Ertragsteuern negativ, Bilanzposten positiv.") &amp; vbCrLf
+    p = p &amp; Uml("- Je Jahr den zuletzt ver{oe}ffentlichten (angepassten) Wert verwenden.") &amp; vbCrLf
+    p = p &amp; Uml("- Nicht ausgewiesen oder Jahr nicht vorhanden: Feld leer. Nichts sch{ae}tzen, berechnen oder umgliedern, ohne es zu nennen.") &amp; vbCrLf
+    p = p &amp; Uml("- Pr{ue}fe je Jahr: Aktiva = Eigenkapital + Schulden. Abweichungen melden.") &amp; vbCrLf
+    p = p &amp; Uml("- Finanzschulden: alle Finanzschulden inkl. gegen{ue}ber Nahestehenden, ohne Leasing. Leasingverbindlichkeiten nur in den Leasing-Zeilen.") &amp; vbCrLf
+    p = p &amp; Uml("- Posten mit (within row ...) sind Davon-Werte der genannten Zeile, nicht zus{ae}tzlich addieren.") &amp; vbCrLf
+    p = p &amp; Uml("- Bei (enter 0 if none) 0 eintragen, wenn es den Posten nachweislich nicht gibt.") &amp; vbCrLf
+    p = p &amp; Uml("- Ausgabe: zuerst nur die CSV in einem Codeblock, danach Quellenliste (Zeile, Jahr, Bericht, Seite) und offene Punkte.") &amp; vbCrLf
+    p = p &amp; vbCrLf &amp; csv
+    Schreibe ordner &amp; "Prompt_Abschluss.txt", p
+
+    kopf = ""
+    For k = 2 To 24
+        kopf = kopf &amp; IIf(k &gt; 2, ";", "") &amp; ThisWorkbook.Worksheets(INP).Cells(59, k).Value
+    Next k
+
+    p = ""
+    p = p &amp; Uml("Erstelle eine CSV-Datei mit Daten der Vergleichsunternehmen.") &amp; vbCrLf
+    p = p &amp; Uml("Peers: [HIER EINTRAGEN]") &amp; vbCrLf
+    p = p &amp; Uml("Bewertungsstichtag: [JJJJ-MM-TT]") &amp; vbCrLf
+    p = p &amp; Uml("Quellen: zuerst beigef{ue}gte Berichte. Fehlt etwas, recherchiere selbst {ue}ber verf{ue}gbare Finanzdaten-Konnektoren (z.B. Bigdata.com) oder offizielle Investor-Relations-Seiten.") &amp; vbCrLf
+    p = p &amp; Uml("Nur die genannten Peers, keine erg{ae}nzen oder streichen. Nur bis zum Stichtag Ver{oe}ffentlichtes, Marktkapitalisierung zum Stichtag.") &amp; vbCrLf
+    p = p &amp; Uml("Jeder Wert braucht eine Quelle (Dokument und Seite, URL oder Konnektor). Nichts aus dem Ged{ae}chtnis.") &amp; vbCrLf
+    p = p &amp; Uml("Regeln:") &amp; vbCrLf
+    p = p &amp; Uml("- Eine Zeile je Unternehmen, h{oe}chstens 20. Kopfzeile unver{ae}ndert. Trennzeichen ; und kein ; in Feldern.") &amp; vbCrLf
+    p = p &amp; Uml("- Betr{ae}ge in Millionen der Berichtsw{ae}hrung des Peers, Aktienzahl in Millionen. Dezimalpunkt, keine Tausendertrennzeichen. Datum JJJJ-MM-TT.") &amp; vbCrLf
+    p = p &amp; Uml("- Peer ID: B{oe}rse:Ticker, z.B. XPAR:OR. Include: leer lassen, das entscheide ich. Company: Name. Currency: ISO-Code.") &amp; vbCrLf
+    p = p &amp; Uml("- Shares (m) nur, wenn Market cap override leer ist. Market cap override immer mit Market cap override date und Quelle.") &amp; vbCrLf
+    p = p &amp; Uml("- Period end: Ende der LTM-Periode. Publication date: Ver{oe}ffentlichung dieses Berichts.") &amp; vbCrLf
+    p = p &amp; Uml("- Financial debt: alle Finanzschulden inkl. Leasingverbindlichkeiten (passend zu EBITDA nach IFRS 16), bei allen Peers gleich. Cash: Zahlungsmittel und kurzfristige Wertpapiere.") &amp; vbCrLf
+    p = p &amp; Uml("- Minority interests, Non-op assets, Preferred claims: aus der Bilanz, 0 wenn nachweislich keine.") &amp; vbCrLf
+    p = p &amp; Uml("- LTM revenue, EBITDA, EBIT, net income (Anteil Mutter): letzte zw{oe}lf Monate, berichtet, nicht bereinigt.") &amp; vbCrLf
+    p = p &amp; Uml("- Tax rate als Dezimalzahl (0.25). Comparability rationale: nur Gesch{ae}ftsfelder und Regionen beschreiben, nicht bewerten. Source: URL. Retrieved date: heute.") &amp; vbCrLf
+    p = p &amp; Uml("- Non-op assets verified: leer lassen, pr{ue}fe ich selbst.") &amp; vbCrLf
+    p = p &amp; Uml("- Unbekannt: Feld leer, nichts sch{ae}tzen.") &amp; vbCrLf
+    p = p &amp; Uml("- Ausgabe: zuerst nur die CSV in einem Codeblock, danach Quellenliste und offene Punkte.") &amp; vbCrLf
+    p = p &amp; vbCrLf &amp; kopf
+    Schreibe ordner &amp; "Prompt_Peers.txt", p
+    ' Prompts direkt zum Kopieren oeffnen
+    Shell "notepad.exe """ &amp; ordner &amp; "Prompt_Peers.txt""", vbNormalFocus
+    Shell "notepad.exe """ &amp; ordner &amp; "Prompt_Abschluss.txt""", vbNormalFocus
+    MsgBox Uml("Zwei Prompts sind im Editor ge{oe}ffnet. Im Peer-Prompt Peers und Stichtag eintragen. Strg+A, Strg+C, mit den Berichten in die KI einf{ue}gen. Antwort als CSV (UTF-8) speichern und {ue}ber den CSV-Knopf importieren.")
+End Sub
+
+' ---------- 3: Abschluesse ----------
+Public Sub AbschlussImport()
+    SchutzAus
+    Dim z, f, ws As Worksheet, i As Long, j As Long, r As Long, n As Long, s As String
+    z = LeseCsv()
+    If IsEmpty(z) Then Exit Sub
+    Set ws = Quellblatt()
+    If ws Is Nothing Then Exit Sub
+    f = Split(z(0), ";")
+    If UBound(f) &lt;&gt; 7 Or Sauber(f(0)) &lt;&gt; "Zeile" Then MsgBox "Falsche Kopfzeile.": Exit Sub
+    For j = 2 To 7
+        If Val(Sauber(f(j))) &lt;&gt; Val(Sauber(f(2))) + j - 2 Then MsgBox "Jahre muessen fortlaufend sein.": Exit Sub
+    Next j
+    ' erst alles pruefen, dann schreiben
+    For i = 1 To UBound(z)
+        If Trim$(z(i)) &lt;&gt; "" Then
+            f = Split(z(i), ";")
+            If UBound(f) &lt;&gt; 7 Then MsgBox "CSV-Zeile " &amp; (i + 1) &amp; ": 8 Felder erwartet.": Exit Sub
+            r = Val(Sauber(f(0)))
+            If r &lt; 9 Or r &gt; 130 Then MsgBox "CSV-Zeile " &amp; (i + 1) &amp; ": ungueltige Zeilennummer.": Exit Sub
+            If Not IstPosition(ws, r) Or Sauber(f(1)) &lt;&gt; Trim$(Replace(CStr(ws.Cells(r, 2).Value), ";", ",")) Then
+                MsgBox "CSV-Zeile " &amp; (i + 1) &amp; ": Position passt nicht zu Blattzeile " &amp; r &amp; ".": Exit Sub
+            End If
+            For j = 2 To 7
+                s = Sauber(f(j))
+                If s &lt;&gt; "" And Not IstZahl(s) Then MsgBox "CSV-Zeile " &amp; (i + 1) &amp; ": keine Zahl: " &amp; s: Exit Sub
+            Next j
+        End If
+    Next i
+    If MsgBox("Alle Werte in '" &amp; ws.Name &amp; "' werden ersetzt. Fortfahren?", vbYesNo + vbExclamation) &lt;&gt; vbYes Then Exit Sub
+    For r = 9 To 130
+        If IstPosition(ws, r) Then
+            For j = 4 To 9
+                If IstEingabe(ws.Cells(r, j)) Then ws.Cells(r, j).ClearContents
+            Next j
+        End If
+    Next r
+    f = Split(z(0), ";")
+    ws.Range("D7").Value = Val(Sauber(f(2)))
+    For i = 1 To UBound(z)
+        If Trim$(z(i)) &lt;&gt; "" Then
+            f = Split(z(i), ";")
+            r = Val(Sauber(f(0)))
+            For j = 2 To 7
+                s = Sauber(f(j))
+                If s &lt;&gt; "" And IstEingabe(ws.Cells(r, j + 2)) Then ws.Cells(r, j + 2).Value = Val(s): n = n + 1
+            Next j
+        End If
+    Next i
+    Application.Calculate
+    StatusAktualisieren
+    MsgBox n &amp; " Werte importiert. Stichproben gegen die Berichte pruefen."
+End Sub
+
+' ---------- 4: Peers ----------
+Public Sub PeerImport()
+    SchutzAus
+    Dim z, f, ws As Worksheet, i As Long, k As Long, n As Long, s As String
+    Dim d(1 To 20, 1 To P_COLS) As Variant
+    z = LeseCsv()
+    If IsEmpty(z) Then Exit Sub
+    Set ws = ThisWorkbook.Worksheets(INP)
+    f = Split(z(0), ";")
+    If UBound(f) &lt;&gt; P_COLS - 1 Or Sauber(f(0)) &lt;&gt; CStr(ws.Range("B59").Value) Then MsgBox "Falsche Kopfzeile.": Exit Sub
+    For i = 1 To UBound(z)
+        If Trim$(z(i)) &lt;&gt; "" Then
+            f = Split(z(i), ";")
+            If UBound(f) &lt;&gt; P_COLS - 1 Then MsgBox "CSV-Zeile " &amp; (i + 1) &amp; ": " &amp; P_COLS &amp; " Felder erwartet.": Exit Sub
+            n = n + 1
+            If n &gt; P_LAST - P_FIRST + 1 Then MsgBox "Zu viele Peers.": Exit Sub
+            For k = 0 To P_COLS - 1
+                s = Sauber(f(k))
+                If s = "" Then
+                    d(n, k + 1) = Empty
+                ElseIf s Like "####-##-##" Then
+                    d(n, k + 1) = DateSerial(Val(Left$(s, 4)), Val(Mid$(s, 6, 2)), Val(Right$(s, 2)))
+                ElseIf IstZahl(s) Then
+                    d(n, k + 1) = Val(s)
+                Else
+                    ' Zahlenspalten: E,F,J-Q,T,U
+                    Select Case k + 2
+                        Case 5, 6, 10 To 17, 20, 21
+                            MsgBox "CSV-Zeile " &amp; (i + 1) &amp; ": keine Zahl: " &amp; s: Exit Sub
+                    End Select
+                    d(n, k + 1) = s
+                End If
+            Next k
+        End If
+    Next i
+    If n = 0 Then MsgBox "Keine Peers gefunden.": Exit Sub
+    If MsgBox("Peerliste durch " &amp; n &amp; " Peers ersetzen?", vbYesNo + vbExclamation) &lt;&gt; vbYes Then Exit Sub
+    ws.Range("B" &amp; P_FIRST &amp; ":X" &amp; P_LAST).ClearContents
+    For i = 1 To n
+        For k = 1 To P_COLS
+            ws.Cells(P_FIRST + i - 1, k + 1).Value = d(i, k)
+        Next k
+    Next i
+    Application.Calculate
+    StatusAktualisieren
+    MsgBox n &amp; " Peers importiert."
+End Sub
+
+' ---------- Zins ----------
+Public Sub ZinsLaden()
+    Select Case UCase$(Left$(ThisWorkbook.Worksheets(INP).Range("D9").Value, 3))
+        Case "EUR": RiskFreeLaden
+        Case "USD": USTreasury_Laden
+        Case Else: MsgBox "Nur EUR und USD automatisch. Zins in Inputs D19 eintragen.": Exit Sub
+    End Select
+    Application.Calculate
+    StatusAktualisieren
+    MsgBox "Stand Inputs D20: " &amp; Format(ThisWorkbook.Worksheets(INP).Range("D20").Value, "0.00%")
+End Sub
+
+' ---------- Hilfen ----------
+Private Function Quellblatt() As Worksheet
+    Select Case UCase$(Trim$(ThisWorkbook.Worksheets(INP).Range("D10").Value))
+        Case "IFRS": Set Quellblatt = ThisWorkbook.Worksheets("Source IFRS")
+        Case "HGB": Set Quellblatt = ThisWorkbook.Worksheets("Source HGB")
+        Case Else: MsgBox "Inputs D10 muss IFRS oder HGB sein."
+    End Select
+End Function
+
+' Konstante oder Formel ohne Zellbezug (z.B. =5940+24)
+Private Function IstEingabe(c As Range) As Boolean
+    If Not c.HasFormula Then
+        IstEingabe = True
+    Else
+        IstEingabe = Not (c.Formula Like "*[A-Za-z]*")
+    End If
+End Function
+
+Private Function IstPosition(ws As Worksheet, r As Long) As Boolean
+    Dim j As Long
+    If Trim$(CStr(ws.Cells(r, 2).Value)) = "" Then Exit Function
+    For j = 4 To 9
+        If Not IstEingabe(ws.Cells(r, j)) Then Exit Function
+    Next j
+    IstPosition = r = 45 Or ws.Cells(r, 11).HasFormula Or Application.WorksheetFunction.Count(ws.Range(ws.Cells(r, 4), ws.Cells(r, 9))) &gt; 0
+End Function
+
+Private Function IstZahl(ByVal s As String) As Boolean
+    If Left$(s, 1) = "-" Then s = Mid$(s, 2)
+    If s = "" Or s = "." Then Exit Function
+    If s Like "*[!0-9.]*" Then Exit Function
+    IstZahl = (Len(s) - Len(Replace(s, ".", ""))) &lt;= 1
+End Function
+
+Private Function Sauber(ByVal s As String) As String
+    s = Trim$(s)
+    If Len(s) &gt;= 2 And Left$(s, 1) = """" And Right$(s, 1) = """" Then s = Mid$(s, 2, Len(s) - 2)
+    Sauber = Trim$(s)
+End Function
+
+
+
+Private Function LeseCsv() As Variant
+    Dim pfad As Variant, st As Object, t As String
+    pfad = Application.GetOpenFilename("CSV-Dateien (*.csv),*.csv")
+    If VarType(pfad) = vbBoolean Then Exit Function
+    Set st = CreateObject("ADODB.Stream")
+    st.Type = 2
+    st.Charset = "utf-8"
+    st.Open
+    st.LoadFromFile pfad
+    t = st.ReadText
+    st.Close
+    If Len(t) &gt; 0 Then If AscW(t) = &amp;HFEFF Then t = Mid$(t, 2)
+    t = Replace(Replace(t, vbCrLf, vbLf), vbCr, vbLf)
+    ' Codeblock-Markierungen und Leerzeilen aus der KI-Antwort entfernen
+    Dim zeile, rein As String
+    For Each zeile In Split(t, vbLf)
+        If Trim$(zeile) &lt;&gt; "" And Left$(Trim$(zeile), 3) &lt;&gt; "```" Then rein = rein &amp; IIf(rein = "", "", vbLf) &amp; Trim$(zeile)
+    Next zeile
+    If rein = "" Then Exit Function
+    LeseCsv = Split(rein, vbLf)
+End Function
+
+Private Sub Schreibe(pfad As String, inhalt As String)
+    Dim st As Object
+    Set st = CreateObject("ADODB.Stream")
+    st.Type = 2
+    st.Charset = "utf-8"
+    st.Open
+    st.WriteText inhalt
+    st.SaveToFile pfad, 2
+    st.Close
+End Sub
+
+' ---------- Prognosezeitraum ein- und ausklappen ----------
+Public Sub HorizontAnpassen()
+    Dim cfg, y As Range, ws As Worksheet, n As Long, i As Long
+    Application.Calculate
+    n = Val(ThisWorkbook.Names("Yr_Total").RefersToRange.Value)
+    If n &lt; 5 Or n &gt; 10 Then Exit Sub
+    For Each cfg In Array(Array("Assumptions", "J"), Array("Operating Model", "J"), _
+                          Array("Working Capital", "J"), Array("DCF Valuation", "D"), _
+                          Array("Sens_Engine", "F"), Array("Sens_Engine", "Q"))
+        Set ws = ThisWorkbook.Worksheets(cfg(0))
+        Set y = ws.Columns(cfg(1)).Resize(, 10)
+        For i = 1 To 10
+            Do While y.Columns(i).OutlineLevel &gt; 1
+                y.Columns(i).Ungroup
+            Loop
+        Next i
+        y.Hidden = False
+        If n &lt; 10 Then
+            With ws.Columns(cfg(1)).Offset(0, n).Resize(, 10 - n)
+                .Group
+                .Hidden = True
+            End With
+        End If
+    Next cfg
+End Sub
+</code></pre></div><div class="f" id="m" hidden><p>Risikofreier Zins von der Bundesbank (EUR) und US-Treasury-Renditen (USD).</p><p><a class="dl" href="Marktdaten.bas" download>Marktdaten.bas herunterladen</a></p><pre tabindex="0"><code>Attribute VB_Name = "Marktdaten"
+Option Explicit
+
+Public Sub RiskFreeLaden()
+    Dim ws As Worksheet, d(5) As Object, codes As Variant
+    Dim endD As Date, startW As Date, fromD As Date, m As Date
+    Dim i As Long, n As Long, r As Long, k As Long, geladen As Long
+    Dim key As Variant
+    Dim out(1 To 400, 1 To 7) As Variant
+
+    Set ws = ThisWorkbook.Worksheets("Risk-free Rate")
+    Application.Calculate
+    endD = ws.Range("C17").Value
+    startW = ws.Range("C18").Value
+    fromD = startW
+    If ws.Range("B75").Value - 31 &lt; fromD Then fromD = ws.Range("B75").Value - 31
+
+    codes = Array("B0", "B1", "B2", "B3", "T1", "T2")
+    For i = 0 To 5
+        Set d(i) = Lade(ws.Range("C68").Value &amp; "D.I.ZST." &amp; codes(i) &amp; _
+            ".EUR.S1311.B.A604._Z.R.A.A._Z._Z.A?format=csv&amp;lang=en&amp;startPeriod=" &amp; _
+            Format(fromD, "yyyy-mm-dd") &amp; "&amp;endPeriod=" &amp; Format(endD, "yyyy-mm-dd"))
+        If d(i) Is Nothing Then MsgBox "Abruf fehlgeschlagen: " &amp; codes(i): Exit Sub
+    Next i
+
+    For Each key In d(0).Keys
+        If key &gt; CLng(startW) And key &lt;= CLng(endD) Then
+            If Komplett(d, key) Then
+                n = n + 1
+                If n &gt; 400 Then MsgBox "Mehr als 400 Tage, Fenster verkleinern.": Exit Sub
+                out(n, 1) = CDate(key)
+                For i = 0 To 5
+                    out(n, i + 2) = d(i)(key)
+                Next i
+            End If
+        End If
+    Next key
+    If n = 0 Then MsgBox "Keine Daten im Fenster.": Exit Sub
+
+    ws.Range("N7:T406").ClearContents
+    ws.Range("N7:T406").Value = out
+    ws.Range("C69").Value = Now
+
+    ' Monatstabelle: letzter Handelstag je Monatsende (121 Monate)
+    ws.Range("C75:C195,G75:L195").ClearContents
+    For r = 75 To 195
+        m = ws.Cells(r, 2).Value
+        If m &lt;= endD Then
+            For k = 0 To 10
+                key = CLng(m) - k
+                If Komplett(d, key) Then
+                    ws.Cells(r, 3).Value = CDate(key)
+                    For i = 0 To 5
+                        ws.Cells(r, 7 + i).Value = d(i)(key)
+                    Next i
+                    geladen = geladen + 1
+                    Exit For
+                End If
+            Next k
+        End If
+    Next r
+
+    Application.Calculate
+    MsgBox n &amp; " Handelstage und " &amp; geladen &amp; " Monate geladen. " &amp; ws.Range("C21").Value
+End Sub
+
+Private Function Lade(url As String) As Object
+    Dim h As Object, dic As Object, z As Variant, p As Variant, s As String
+    On Error GoTo Fehler
+    Set h = CreateObject("MSXML2.XMLHTTP.6.0")
+    h.Open "GET", url, False
+    h.send
+    If h.Status &lt;&gt; 200 Then Exit Function
+    Set dic = CreateObject("Scripting.Dictionary")
+    For Each z In Split(Replace(h.responseText, vbCr, ""), vbLf)
+        s = Replace(z, """", "")
+        If s Like "####-##-##[;,]*" Then
+            p = Split(s, Mid(s, 11, 1))
+            If p(1) &lt;&gt; "." And p(1) &lt;&gt; "" Then
+                dic(CLng(DateSerial(Left(p(0), 4), Mid(p(0), 6, 2), Right(p(0), 2)))) = Val(Replace(p(1), ",", "."))
+            End If
+        End If
+    Next z
+    If dic.Count &gt; 0 Then Set Lade = dic
+Fehler:
+End Function
+
+Private Function Komplett(d() As Object, key As Variant) As Boolean
+    Dim i As Long
+    For i = 0 To 5
+        If Not d(i).Exists(CLng(key)) Then Exit Function
+    Next i
+    Komplett = True
+End Function
+Public Sub USTreasury_Laden()
+    Dim ws As Worksheet, http As Object
+    Dim url As String, serie As String, zeilen() As String, teile() As String
+    Dim monat As Variant, mDat(1 To 121, 1 To 1) As Variant, mWert(1 To 121, 1 To 1) As Variant
+    Dim tag(1 To 500, 1 To 2) As Variant
+    Dim i As Long, r As Long, n As Long, treffer As Long
+    Dim stichtag As Date, startF As Date, d As Date, erster As Date
+    Dim wert As Double, letztesDatum As Date, letzterWert As Double
+
+    On Error GoTo Fehler
+    Set ws = ThisWorkbook.Worksheets("Risk-free Rate")
+    Application.Calculate
+    serie = ws.Range("J12").Value
+    stichtag = ws.Range("C17").Value
+    startF = ws.Range("C18").Value
+    monat = ws.Range("B205:B325").Value
+    erster = monat(1, 1)
+
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" &amp; serie &amp; _
+          "&amp;cosd=" &amp; Format$(DateSerial(Year(erster), Month(erster), 1), "yyyy-mm-dd") &amp; _
+          "&amp;coed=" &amp; Format$(stichtag, "yyyy-mm-dd")
+    Set http = CreateObject("MSXML2.XMLHTTP.6.0")
+    http.Open "GET", url, False
+    http.send
+    If http.Status &lt;&gt; 200 Then Err.Raise vbObjectError + 1, , "HTTP-Status " &amp; http.Status
+    zeilen = Split(Replace(http.responseText, vbCr, ""), vbLf)
+    If InStr(1, zeilen(0), serie, vbTextCompare) = 0 Then Err.Raise vbObjectError + 2, , "Unerwartete Antwort"
+
+    For i = 1 To UBound(zeilen)
+        teile = Split(zeilen(i), ",")
+        If UBound(teile) = 1 Then
+            If teile(1) &lt;&gt; "." And teile(1) &lt;&gt; "" Then
+                d = DateSerial(Val(Left$(teile(0), 4)), Val(Mid$(teile(0), 6, 2)), Val(Mid$(teile(0), 9, 2)))
+                wert = Val(teile(1)) / 100
+                If d &lt;= stichtag Then
+                    For r = 1 To 121
+                        If Year(monat(r, 1)) = Year(d) And Month(monat(r, 1)) = Month(d) Then
+                            mDat(r, 1) = d
+                            mWert(r, 1) = wert
+                        End If
+                    Next r
+                    letztesDatum = d
+                    letzterWert = wert
+                    If d &gt; startF And n &lt; 500 Then
+                        n = n + 1
+                        tag(n, 1) = d
+                        tag(n, 2) = wert
+                    End If
+                End If
+            End If
+        End If
+    Next i
+
+    For r = 1 To 121
+        If Not IsEmpty(mWert(r, 1)) Then treffer = treffer + 1
+    Next r
+    If treffer &lt; 60 Then Err.Raise vbObjectError + 3, , "Nur " &amp; treffer &amp; " Monate erhalten, nichts geschrieben."
+
+    ws.Range("C205:C325").Value = mDat
+    ws.Range("D205:D325").Value = mWert
+    ws.Range("G205:H704").Value = tag
+    ws.Range("J13").Value = treffer
+    ws.Range("J14").Value = letztesDatum
+    ws.Range("J15").Value = letzterWert
+    ws.Range("J16").Value = Now
+    MsgBox n &amp; " Handelstage und " &amp; treffer &amp; " Monate geladen (" &amp; serie &amp; ").", vbInformation
+    Exit Sub
+Fehler:
+    MsgBox "US-Daten konnten nicht geladen werden: " &amp; Err.Description, vbExclamation
+End Sub
+
+
+</code></pre></div><div class="f" id="s" hidden><p>Passt die Prognosespalten an, wenn sich der Horizont ändert. Gehört in das Codefenster des Blatts „Inputs“, nicht in ein Modul.</p><p><a class="dl" href="Blattcode_Inputs.txt" download>Blattcode_Inputs.txt herunterladen</a></p><pre tabindex="0"><code>Private Sub Worksheet_Change(ByVal Target As Range)
+    If Intersect(Target, Me.Range("D147:D148")) Is Nothing Then Exit Sub
+    HorizontAnpassen
+End Sub
+</code></pre></div></main>
+<script>const q=[...document.querySelectorAll('[role=tab]')];q.forEach(t=>t.onclick=()=>q.forEach(x=>{x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.p).hidden=x!==t}));</script>
+<footer class="m" id="kontakt">Kontakt: <a href="https://www.linkedin.com/in/felix-murat-scholz/">LinkedIn</a>, <a href="https://github.com/felix-murat-scholz">GitHub</a><br>© 2026 Felix Scholz</footer>
+</div>
+<script>document.getElementById('th').onclick=()=>{const d=document.documentElement.dataset,n=d.theme==='dark'?'light':'dark';d.theme=n;try{localStorage.setItem('t',n)}catch(e){}}</script>
+</body>
+</html>
