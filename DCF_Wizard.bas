@@ -16,7 +16,7 @@ Public Sub WizardKnopfAnlegen()
     On Error Resume Next
     ws.Shapes("btnDCFWizard").Delete
     On Error GoTo 0
-    Set s = Knopf(ws, ws.Range("F3").Left, ws.Range("F3").Top, "DCF-Wizard starten", "StartWizard")
+    Set s = Knopf(ws, ws.Range("H5").Left, ws.Range("H5").Top, "DCF-Wizard starten", "StartWizard")
     s.Name = "btnDCFWizard"
 End Sub
 
@@ -36,8 +36,8 @@ Public Sub StartWizard()
     Set ws = ThisWorkbook.Worksheets.Add(After:=ThisWorkbook.Worksheets("Index"))
     ws.Name = START
     ActiveWindow.DisplayGridlines = False
-    ws.Cells.Font.Name = "Arial"
-    ws.Cells.Font.Size = 10
+    ws.Cells.Font.Name = "Times New Roman"
+    ws.Cells.Font.Size = 11
     ws.Columns("A").ColumnWidth = 3
     ws.Columns("B").ColumnWidth = 5
     ws.Columns("C").ColumnWidth = 34
@@ -141,18 +141,18 @@ Private Function Fehlt(i As Long, erste As Range) As String
             End Select
             soll = Val(CStr(ws.Range("D164").Value))
             If soll < 3 Or soll > 6 Then Fehlt = "Zuerst Anzahl Ist-Jahre in Schritt 1 (3 bis 6)": Exit Function
-            ' Umsatz steht in Zeile 51, Jahre rechtsbuendig in D:I
+            ' Umsatz steht in Zeile 49, Jahre rechtsbuendig in D:I
             For j = 4 To 9
-                If Not IsEmpty(src.Cells(51, j).Value) Then
+                If Not IsEmpty(src.Cells(49, j).Value) Then
                     n = n + 1
                     If j < 10 - soll Then k = k + 1
                 ElseIf j >= 10 - soll Then
-                    If erste Is Nothing Then Set erste = src.Cells(9, j)
+                    If erste Is Nothing Then Set erste = src.Cells(7, j)
                 End If
             Next j
             If n <> soll Or k > 0 Then
                 t = "Umsatz in " & n & " Jahren, erwartet " & soll & " (rechtsb" & ChrW(252) & "ndig bis Spalte I)"
-                If erste Is Nothing Then Set erste = src.Range("D9")
+                If erste Is Nothing Then Set erste = src.Range("D7")
             End If
         Case 4
             For r = P_FIRST To P_LAST
@@ -235,12 +235,12 @@ Private Sub Schritt(i As Long)
     Else
         If Fehlt(i, erste) <> "" Then Set ziel = erste
         If ziel Is Nothing Then
-            If i = 3 Then Set ziel = ws.Range("I9") Else Set ziel = ws.Range(Eingabefelder(i)).Cells(1, 1)
+            If i = 3 Then Set ziel = ws.Range("I7") Else Set ziel = ws.Range(Eingabefelder(i)).Cells(1, 1)
         End If
         EingabenFreigeben ws, i
         PflichtMarkieren ws, i
     End If
-    Application.Goto ws.Cells(Application.WorksheetFunction.Max(1, ziel.Row - 6), 1), True
+    Application.GoTo ws.Cells(Application.WorksheetFunction.Max(1, ziel.Row - 6), 1), True
     ' Navigationsknoepfe in den sichtbaren Bereich legen
     x = ws.Range("F1").Left
     If ws.Name <> INP Then x = ws.Range("M1").Left
@@ -262,10 +262,10 @@ Private Sub EingabenFreigeben(ws As Worksheet, i As Long)
     Dim c As Range
     ws.Cells.Locked = True
     If i = 3 Then
-        For Each c In ws.Range("D9:I130").Cells
+        For Each c In ws.Range("D7:I128").Cells
             If IstEingabe(c) And Trim$(CStr(ws.Cells(c.Row, 2).Value)) <> "" And IstPosition(ws, c.Row) Then c.Locked = False
         Next c
-        ws.Range("D7").Locked = False
+        ws.Range("D5").Locked = False
     Else
         For Each c In ws.Range(Eingabefelder(i)).Cells
             If IstEingabe(c) Then c.MergeArea.Locked = False
@@ -397,11 +397,11 @@ Public Sub NeueFirma()
     ws.Range("D147").Value = 5
     ws.Range("D148").Value = 0
 
-    NurZahlenLeeren ThisWorkbook.Worksheets("Source IFRS").Range("D9:I130"), n, fehler
-    NurZahlenLeeren ThisWorkbook.Worksheets("Source HGB").Range("D9:I130"), n, fehler
+    NurZahlenLeeren ThisWorkbook.Worksheets("Source IFRS").Range("D7:I128"), n, fehler
+    NurZahlenLeeren ThisWorkbook.Worksheets("Source HGB").Range("D7:I128"), n, fehler
     Leeren ThisWorkbook.Worksheets("Peer Data").Range("AC9:AC28"), n, fehler
     Leeren ThisWorkbook.Worksheets("Non-Operating Assets").Range("B9:J21"), n, fehler
-    Leeren ThisWorkbook.Worksheets("Data Sources").Range("B6:D20"), n, fehler
+    Leeren ThisWorkbook.Worksheets("Data Sources").Range("B5:D19"), n, fehler
     ' Pruefvermerke gehoeren zur alten Firma
     On Error Resume Next
     ThisWorkbook.Names("Review_Ack").RefersToRange.ClearContents
@@ -434,13 +434,13 @@ abbruch:
     MsgBox "Abbruch beim Leeren: " & Err.Description & ". Datei ohne Speichern schliessen."
 End Sub
 
-' Die Jahresspalten D:I enden mit dem letzten Ist-Jahr, D7 ist das erste
+' Die Jahresspalten D:I enden mit dem letzten Ist-Jahr, D5 ist das erste
 Private Sub LetztesJahrFragen()
     Dim t As String
     t = Trim$(InputBox("Letztes Ist-Jahr der neuen Firma (JJJJ):", "Neue Firma", CStr(Year(Date) - 1)))
     If Not t Like "####" Then Exit Sub
-    ThisWorkbook.Worksheets("Source IFRS").Range("D7").Value = Val(t) - 5
-    ThisWorkbook.Worksheets("Source HGB").Range("D7").Value = Val(t) - 5
+    ThisWorkbook.Worksheets("Source IFRS").Range("D5").Value = Val(t) - 5
+    ThisWorkbook.Worksheets("Source HGB").Range("D5").Value = Val(t) - 5
 End Sub
 
 ' Zelle fuer Zelle: leere Zellen stoeren nicht, Formeln mit Bezug bleiben stehen
@@ -533,7 +533,7 @@ Public Sub VorlagenErzeugen()
         csv = csv & ";" & (Val(jahr) - j)
     Next j
     kopf = csv
-    For r = 9 To 130
+    For r = 7 To 128
         If IstPosition(ws, r) Then
             csv = csv & vbCrLf & r & ";" & Replace(CStr(ws.Cells(r, 2).Value), ";", ",") & String$(6, ";")
         End If
@@ -611,7 +611,7 @@ Public Sub AbschlussImport()
             f = Split(z(i), ";")
             If UBound(f) <> 7 Then MsgBox "CSV-Zeile " & (i + 1) & ": 8 Felder erwartet.": Exit Sub
             r = Val(Sauber(f(0)))
-            If r < 9 Or r > 130 Then MsgBox "CSV-Zeile " & (i + 1) & ": ungueltige Zeilennummer.": Exit Sub
+            If r < 7 Or r > 128 Then MsgBox "CSV-Zeile " & (i + 1) & ": ungueltige Zeilennummer.": Exit Sub
             If Not IstPosition(ws, r) Or Sauber(f(1)) <> Trim$(Replace(CStr(ws.Cells(r, 2).Value), ";", ",")) Then
                 MsgBox "CSV-Zeile " & (i + 1) & ": Position passt nicht zu Blattzeile " & r & ".": Exit Sub
             End If
@@ -622,7 +622,7 @@ Public Sub AbschlussImport()
         End If
     Next i
     If MsgBox("Alle Werte in '" & ws.Name & "' werden ersetzt. Fortfahren?", vbYesNo + vbExclamation) <> vbYes Then Exit Sub
-    For r = 9 To 130
+    For r = 7 To 128
         If IstPosition(ws, r) Then
             For j = 4 To 9
                 If IstEingabe(ws.Cells(r, j)) Then ws.Cells(r, j).ClearContents
@@ -630,7 +630,7 @@ Public Sub AbschlussImport()
         End If
     Next r
     f = Split(z(0), ";")
-    ws.Range("D7").Value = Val(Sauber(f(2)))
+    ws.Range("D5").Value = Val(Sauber(f(2)))
     For i = 1 To UBound(z)
         If Trim$(z(i)) <> "" Then
             f = Split(z(i), ";")
@@ -730,7 +730,7 @@ Private Function IstPosition(ws As Worksheet, r As Long) As Boolean
     For j = 4 To 9
         If Not IstEingabe(ws.Cells(r, j)) Then Exit Function
     Next j
-    IstPosition = r = 45 Or ws.Cells(r, 11).HasFormula Or Application.WorksheetFunction.Count(ws.Range(ws.Cells(r, 4), ws.Cells(r, 9))) > 0
+    IstPosition = r = 43 Or ws.Cells(r, 11).HasFormula Or Application.WorksheetFunction.Count(ws.Range(ws.Cells(r, 4), ws.Cells(r, 9))) > 0
 End Function
 
 Private Function IstZahl(ByVal s As String) As Boolean
